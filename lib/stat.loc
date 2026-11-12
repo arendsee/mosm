@@ -54,13 +54,11 @@ statsCountTableTotal :: Vector 256 U64 -> <IO> ()
 --' write 5 number summary of lengths
 cstatsSummary :: [Vector 256 U64] -> <IO> ()
 
--- One byte histogram per sequence. Two variants selected by -I; both carry an
--- explicit signature so the collected element type resolves concretely.
-seqHist :: Seq Str -> Vector 256 U64
-seqHist (_, seq) = charHist seq
-
-seqHistCI :: Seq Str -> Vector 256 U64
-seqHistCI (_, seq) = caseInsensitive (charHist seq)
+-- The byte histogram of one sequence, folding case when `ci` is set. Passed
+-- partially applied rather than chosen by a guard, so no closure wraps it.
+seqHistBy :: Bool -> NamedSeq -> Vector 256 U64
+seqHistBy ci x = ? ci = caseInsensitive (charHist (.bases x))
+                 : charHist (.bases x)
 
 -- Collect one byte histogram per sequence, folding case unless -I is given.
 --
@@ -72,19 +70,19 @@ seqHistCI (_, seq) = caseInsensitive (charHist seq)
 --' @render -s/--summary=cstatsSummary @default
 cstatsCommand :: StatsOpts -> RFile -> <IO> ()
 cstatsCommand opt file = do
-  Ok fi <- @open file :: <IO> (Try Str (IStream (Seq Str)))
-  let toHist = ? .caseSensitive opt = seqHist
-               : seqHistCI
-  @collect (histSeqs (parOpts (.threads opt)) toHist fi)
+  Ok fi <- @open file :: <IO> (Try Str (IStream NamedSeq))
+  let ci = not (.caseSensitive opt)
+  @collect (histSeqs (parOpts (.threads opt)) (seqHistBy ci) fi)
 
 -- The @collect producers, at concrete element types: a streaming command's
 -- batch type is read off the producer's signature. Each batch is mapped in
--- parallel; `run` times the whole pass, `batch` each parallel call.
-histSeqs :: ParOpts -> (Seq Str -> Vector 256 U64) -> IStream (Seq Str) -> ([Vector 256 U64] -> <IO> ()) -> <IO> ()
-histSeqs opts f fi = run@psbatch (batch@pmapWith opts f) (pull fi)
+-- parallel; `run` times the whole pass, `batch` each parallel call, `rd`
+-- each pull.
+histSeqs :: ParOpts -> (NamedSeq -> Vector 256 U64) -> IStream NamedSeq -> ([Vector 256 U64] -> <IO> ()) -> <IO> ()
+histSeqs opts f fi = run@psbatch (batch@pmapWith opts f) (rd@pull fi)
 
-lengthSeqs :: ParOpts -> (Seq Str -> (Str, U64)) -> IStream (Seq Str) -> ([(Str, U64)] -> <IO> ()) -> <IO> ()
-lengthSeqs opts f fi = run@psbatch (batch@pmapWith opts f) (pull fi)
+lengthSeqs :: ParOpts -> (NamedSeq -> (Str, U64)) -> IStream NamedSeq -> ([(Str, U64)] -> <IO> ()) -> <IO> ()
+lengthSeqs opts f fi = run@psbatch (batch@pmapWith opts f) (rd@pull fi)
 
 
 --' write 5 number summary of lengths
@@ -98,8 +96,8 @@ statsLogHist :: [(Str, U64)] -> <IO> ()
 
 -- One (header, length) pair per sequence. The explicit signature pins the
 -- collected element type so it serializes concretely.
-seqLength :: Seq Str -> (Str, U64)
-seqLength (name, seq) = (name, size seq)
+seqLength :: NamedSeq -> (Str, U64)
+seqLength x = (.ann x, size (.bases x))
 
 -- Collect one (header, length) pair per sequence. Case sensitivity does not
 -- affect lengths; only the thread count is read.
@@ -111,5 +109,5 @@ seqLength (name, seq) = (name, size seq)
 --' @render -s/--summary=statsSummary @default
 statsCommand :: StatsOpts -> RFile -> <IO> ()
 statsCommand opt file = do
-  Ok fi <- @open file :: <IO> (Try Str (IStream (Seq Str)))
+  Ok fi <- @open file :: <IO> (Try Str (IStream NamedSeq))
   @collect (lengthSeqs (parOpts (.threads opt)) seqLength fi)

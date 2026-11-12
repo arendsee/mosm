@@ -3,3 +3,8 @@ last.err
 run.log
 analyze.log
 out.fa
+gold
+*.fa
+*.fa.gz
+*.fa.zst
+stages.tsv

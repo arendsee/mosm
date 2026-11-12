@@ -69,10 +69,10 @@ N50:       1800
 ATGGAGAGAATAAAAGAACTAAGAGATCTAATGTCACAGTCTCGCACTCGCGAGATACTC
 # cut abc (bad index)
 Error: run failed
-@read: parse failed on 'abc'
+@read: parse failed on 'abc': serialization error: JSON parse error: expected value at line 1 column 1
 # cut 1:x (bad slice)
 Error: run failed
-@read: parse failed on 'x'
+@read: parse failed on 'x': serialization error: JSON parse error: expected value at line 1 column 1
 # cut 1:2:3:4 (too many parts)
 Error: run failed
 Failed to parse slice

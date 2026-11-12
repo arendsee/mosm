@@ -24,14 +24,21 @@ ERR=bench/last.err
 [ -r "$FASTA" ] || { echo "no such FASTA: $FASTA" >&2; exit 1; }
 
 # Every build and run is capped: the compiler and the pools are under
-# development and either can allocate without bound on a novel input.
-guard() { (ulimit -v 8000000; timeout 1200 "$@"); }
+# development and either can allocate without bound on a novel input. The cap
+# is on memory used (memguard), not address space: a pool reserves far more
+# address space than it touches, so `ulimit -v` fails runs at random.
+guard() { /work/scripts/memguard -m 8192 -t 1200 -- "$@"; }
 
 # Wall-clock a command whose stdout is discarded; BENCH rows land in $ERR.
+# A failed run prints FAIL, and its error goes to stderr.
 timed() {
     local t0 t1
     t0=$EPOCHREALTIME
-    guard "$@" > /dev/null 2> "$ERR"
+    if ! guard "$@" > /dev/null 2> "$ERR"; then
+        grep -v '^BENCH' "$ERR" | head -n 3 >&2
+        printf 'FAIL'
+        return
+    fi
     t1=$EPOCHREALTIME
     awk -v a="$t0" -v b="$t1" 'BEGIN { printf "%.3f", b - a }'
 }

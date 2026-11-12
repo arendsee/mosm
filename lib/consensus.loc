@@ -8,4 +8,4 @@ import .lib.mosm
 --' @render -f/--fasta=toFastaEntries @stream
 consensusCommand :: FilterOpts -> RFile -> <IO> ()
 consensusCommand opts file = do
-  Ok fi <- @open file :: <IO> (Try Str (IStream (Seq Str)))
+  Ok fi <- @open file :: <IO> (Try Str (IStream NamedSeq))

@@ -10,39 +10,35 @@ type Slice = Str
 --' @name cut
 --' @render -f/--fasta=toFastaEntries @stream @default
 cutCommand :: Slice -> RFile -> <IO> ()
--- Dispatch on the shape of the argument (a bare index has no ':', a slice
--- has one or two). A random-access IFile is preferred; when the input is
--- not one (a stream packet, or stdin) the @open reports Err and the
--- forward-only stream variant runs instead. Only the open is inspected, so
--- an error raised while streaming (e.g. a broken pipe from `| head`)
--- propagates rather than selecting the other path.
 cutCommand sliceStr filename =
   let parts = split ":" sliceStr
-  in ? size parts == 1
-       = do let idx = unwrap (@read sliceStr)
-            r <- @open filename :: <IO> (Try Str (IFile [Seq Str]))
-            match r
-              | (Ok fi) = @collect (accF idx fi)
-              | (Err _) = do Ok fi <- @open filename :: <IO> (Try Str (IStream (Seq Str)))
-                             @collect (accS idx fi)
+  in ? size parts == 1 =
+       -- this is a single index access
+       do let idx = unwrap (@read sliceStr)
+          r <- @open filename :: <IO> (Try Str (IFile [NamedSeq]))
+          match r
+            | (Ok fi) = @collect (accF idx fi)
+            | (Err _) = do Ok fi <- @open filename :: <IO> (Try Str (IStream NamedSeq))
+                           @collect (accS idx fi)
+     -- this is a slice
      : do let sliceTup = unwrap (parseSlice sliceStr)
-          r <- @open filename :: <IO> (Try Str (IFile [Seq Str]))
+          r <- @open filename :: <IO> (Try Str (IFile [NamedSeq]))
           match r
             | (Ok fi) = @collect (cutF sliceTup fi)
-            | (Err _) = do Ok fi <- @open filename :: <IO> (Try Str (IStream (Seq Str)))
+            | (Err _) = do Ok fi <- @open filename :: <IO> (Try Str (IStream NamedSeq))
                            @collect (cutS sliceTup fi)
 
 
 source Cpp from "src/mosm.hpp" ("cutStream", "accStream")
 
 cutStream :: ?I64 -> ?I64 -> ?I64
-          -> (<IO> [Seq a])
-          -> ([Seq a] -> <IO> ())
+          -> (<IO> [a])
+          -> ([a] -> <IO> ())
           -> <IO> ()
 
 accStream :: I64
-          -> (<IO> [Seq a])
-          -> ([Seq a] -> <IO> ())
+          -> (<IO> [a])
+          -> ([a] -> <IO> ())
           -> <IO> ()
 
 -- Parse a slice bound (empty string = unbounded)
@@ -70,15 +66,15 @@ parseSlice s =
 --' File-backed (random-access) variants use morloc's built-in slice/index.
 --' All four producers are at the concrete element type: a streaming
 --' command's batch type is read off the producer's signature.
-cutF :: (?I64, ?I64, ?I64) -> IFile [Seq Str] -> ([Seq Str] -> <IO> ()) -> <IO> ()
+cutF :: (?I64, ?I64, ?I64) -> IFile [NamedSeq] -> ([NamedSeq] -> <IO> ()) -> <IO> ()
 cutF (a,b,s) f fo = fo (.[a:b:s] f)
 
-accF :: I64 -> IFile [Seq Str] -> ([Seq Str] -> <IO> ()) -> <IO> ()
+accF :: I64 -> IFile [NamedSeq] -> ([NamedSeq] -> <IO> ()) -> <IO> ()
 accF i f fo = fo [.[i] f]
 
 --' Stream-backed variants delegate to the sourced C++ implementations.
-cutS :: (?I64, ?I64, ?I64) -> IStream (Seq Str) -> ([Seq Str] -> <IO> ()) -> <IO> ()
+cutS :: (?I64, ?I64, ?I64) -> IStream NamedSeq -> ([NamedSeq] -> <IO> ()) -> <IO> ()
 cutS (a,b,s) fi fo = run@cutStream a b s (pull fi) fo
 
-accS :: I64 -> IStream (Seq Str) -> ([Seq Str] -> <IO> ()) -> <IO> ()
+accS :: I64 -> IStream NamedSeq -> ([NamedSeq] -> <IO> ()) -> <IO> ()
 accS k fi fo = run@accStream k (pull fi) fo

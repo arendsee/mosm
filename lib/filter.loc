@@ -55,9 +55,8 @@ parseComposition compStr =
 --' the limit on their fraction.
 type CompRule = (Vector U8, Str, Real)
 
--- The rule for a `-c` argument. An absent rule (the empty string) becomes the
--- rule "no characters, fraction <= 1", which every sequence satisfies, so the
--- predicate needs no special case. A malformed rule aborts here, once.
+-- The rule for a `-c` argument. An absent rule (the empty string) becomes a
+-- placeholder that is never tested. A malformed rule aborts here, once.
 compRule :: Str -> CompRule
 compRule s ? s == "" = (str2u8 "", "<=", 1.0)
            : unwrap (parseComposition s)
@@ -65,8 +64,7 @@ compRule s ? s == "" = (str2u8 "", "<=", 1.0)
 -- Pure: test one sequence against a parsed rule.
 compPredicate :: CompRule -> Vector U8 -> Bool
 compPredicate (chars, op, limit) seq =
-  let cmap = charCount seq
-      fraction = toReal (fold (\b c -> b + .[c] cmap) 0 chars) / toReal (size seq)
+  let fraction = toReal (countIn chars seq) / toReal (size seq)
   in ? op == "<"  = fraction <  limit
      ? op == ">"  = fraction >  limit
      ? op == ">=" = fraction >= limit
@@ -85,26 +83,26 @@ compPredicate (chars, op, limit) seq =
 --' @render -f/--fasta=toFastaEntries @stream @default
 filterCommand :: FilterOpts -> RFile -> <IO> ()
 filterCommand opts file = do
-  Ok fi <- @open file :: <IO> (Try Str (IStream (Seq Str)))
+  Ok fi <- @open file :: <IO> (Try Str (IStream NamedSeq))
 
   -- Parsed once here. Work placed inside a let-bound lambda is redone on
   -- every call, and the predicate runs once per sequence.
   let rule = compRule (.composition opts)
 
-  let ltf = ? isNull (.longerThan opts) = const True
-            : let limit = require (.longerThan opts)
-              in (\seq -> size seq > limit)
+  -- Plain values rather than closures: the predicate calls no closure.
+  let noComp = .composition opts == ""
+  let lt = .longerThan opts
+  let st = .shorterThan opts
 
-  let stf = ? isNull (.shorterThan opts) = const True
-            : let limit = require (.shorterThan opts)
-              in (\seq -> size seq < limit)
-
-  let f = (\(_, s) -> ltf s && stf s && compPredicate rule s)
+  let f = (\x -> (isNull lt || size (.bases x) > require lt)
+              && (isNull st || size (.bases x) < require st)
+              && (noComp || compPredicate rule (.bases x)))
 
   @collect (filterSeqs (parOpts (.threads opts)) f fi)
 
 -- The @collect producer, at the concrete element type: a streaming command's
 -- batch type is read off the producer's signature. Each batch is filtered
--- in parallel; `run` times the whole pass, `batch` each parallel call.
-filterSeqs :: ParOpts -> (Seq Str -> Bool) -> IStream (Seq Str) -> ([Seq Str] -> <IO> ()) -> <IO> ()
-filterSeqs opts p fi = run@psbatch (batch@pfilterWith opts p) (pull fi)
+-- in parallel; `run` times the whole pass, `batch` each parallel call, `rd`
+-- each pull.
+filterSeqs :: ParOpts -> (NamedSeq -> Bool) -> IStream NamedSeq -> ([NamedSeq] -> <IO> ()) -> <IO> ()
+filterSeqs opts p fi = run@psbatch (batch@pfilterWith opts p) (rd@pull fi)

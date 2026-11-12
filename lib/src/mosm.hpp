@@ -156,6 +156,16 @@ inline std::vector<std::uint64_t> charCount(const std::vector<std::uint8_t>& v) 
     return counts;
 }
 
+// countIn: sum over `chars` of the occurrences of that byte in `seq`.
+inline std::uint64_t countIn(const std::vector<std::uint8_t>& chars,
+                             const std::vector<std::uint8_t>& seq) {
+    std::uint64_t counts[256] = {0};
+    for (std::uint8_t b : seq) counts[b]++;
+    std::uint64_t k = 0;
+    for (std::uint8_t c : chars) k += counts[c];
+    return k;
+}
+
 // -----------------------------------------------------------------------------
 // psbatch: forward-only batch stage over a stream of reads. Same callback
 // shape as cutStream/accStream: `next` pulls the next batch (empty at EOF),

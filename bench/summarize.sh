@@ -8,6 +8,7 @@ IN=${1:-bench/results.tsv}
 
 awk -F'\t' '
 NR == 1 { next }
+$4 == "FAIL" { printf "FAILED: %s threads=%s rep=%s\n", $1, $2, $3 > "/dev/stderr"; next }
 {
     key = $1 SUBSEP $2
     if (!(key in seen)) { seen[key] = 1; order[++n] = key }

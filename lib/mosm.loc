@@ -4,24 +4,25 @@ import root-cpp
 import text-cpp
 import vector-cpp
 import parallel-cpp
+import convert-cpp
 
 --' A readable filename
 --' @check.path r
 --' @stdin
 type RFile = Str
 
---' One sequence read
-type Seq a = (a, Vector U8)
-
 source Cpp from "src/formats.hpp" ("toFastaEntries")
 
---' Convert to FASTA
-toFastaEntries :: [Seq Str] -> Str
+--' Convert to FASTA, one line per sequence
+toFastaEntries :: [NamedSeq] -> Str
 
-source Cpp from "src/mosm.hpp" ("charCount", "str2u8", "psbatch")
+source Cpp from "src/mosm.hpp" ("charCount", "countIn", "str2u8", "psbatch")
 
 --' Count the occurances of each byte in a byte vector
 charCount :: Vector U8 -> Vector 256 U64
+
+--' Sum, over a list of bytes, of each byte's count in a sequence
+countIn :: Vector U8 -> Vector U8 -> U64
 
 --' Convert a string to byte vector
 str2u8 :: Str -> Vector U8

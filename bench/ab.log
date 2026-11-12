@@ -1,0 +1,53 @@
+building mosm
+convert rep=1 wall=3.162s
+convert rep=2 wall=3.199s
+convert rep=3 wall=3.378s
+cut rep=1 wall=1.527s
+cut rep=2 wall=1.530s
+cut rep=3 wall=1.531s
+filter-none threads=1 rep=1 wall=3.432s
+filter-none threads=1 rep=2 wall=3.450s
+filter-none threads=1 rep=3 wall=3.452s
+filter-none threads=0 rep=1 wall=2.628s
+filter-none threads=0 rep=2 wall=2.634s
+filter-none threads=0 rep=3 wall=2.625s
+filter-length threads=1 rep=1 wall=2.783s
+filter-length threads=1 rep=2 wall=2.789s
+filter-length threads=1 rep=3 wall=2.796s
+filter-length threads=0 rep=1 wall=2.160s
+filter-length threads=0 rep=2 wall=2.168s
+filter-length threads=0 rep=3 wall=2.173s
+filter-composition threads=1 rep=1 wall=2.775s
+filter-composition threads=1 rep=2 wall=2.774s
+filter-composition threads=1 rep=3 wall=2.775s
+filter-composition threads=0 rep=1 wall=1.949s
+filter-composition threads=0 rep=2 wall=1.939s
+filter-composition threads=0 rep=3 wall=1.943s
+stat threads=1 rep=1 wall=1.282s
+stat threads=1 rep=2 wall=1.279s
+stat threads=1 rep=3 wall=1.281s
+stat threads=0 rep=1 wall=1.279s
+stat threads=0 rep=2 wall=1.278s
+stat threads=0 rep=3 wall=1.281s
+cstat threads=1 rep=1 wall=2.282s
+cstat threads=1 rep=2 wall=2.284s
+cstat threads=1 rep=3 wall=2.285s
+cstat threads=0 rep=1 wall=1.280s
+cstat threads=0 rep=2 wall=1.286s
+cstat threads=0 rep=3 wall=1.280s
+
+results: bench/results.tsv
+command               threads wall_med_s  batch_tot_s  speedup
+convert                     -      3.199            -        -
+cut                         -      1.530            -        -
+filter-none                 1      3.450        1.419    1.00x
+filter-none                 0      2.628        0.572    1.31x
+filter-length               1      2.789        0.964    1.00x
+filter-length               0      2.168        0.397    1.29x
+filter-composition          1      2.775        1.264    1.00x
+filter-composition          0      1.943        0.405    1.43x
+stat                        1      1.281        0.086    1.00x
+stat                        0      1.279        0.126    1.00x
+cstat                       1      2.284        1.267    1.00x
+cstat                       0      1.280        0.355    1.78x
+memguard: peak 1774 MiB, 105.0 s
