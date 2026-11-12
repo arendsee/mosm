@@ -24,7 +24,7 @@ ERR=bench/last.err
 [ -r "$FASTA" ] || { echo "no such FASTA: $FASTA" >&2; exit 1; }
 [ -x mosm ] || { echo "build mosm first (make build)" >&2; exit 1; }
 
-guard() { (ulimit -v 8000000; timeout 1200 "$@"); }
+guard() { /work/scripts/memguard -q -m 8192 -t 1200 -- "$@"; }
 
 # wall seconds of a command whose stdout goes to $1; BENCH rows land in $ERR
 timed_to() {

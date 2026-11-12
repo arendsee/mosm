@@ -5,25 +5,27 @@ import maybe-cpp (isNull, require)
 
 --' @unroll
 record FilterOpts where
-  --' keep only if length is greater than or equal to LEN
+  --' Keep only if length is greater than or equal to LEN
   --' @metavar LEN
   --' @arg -l/--longer-than
   --' @default null
   longerThan :: ?U64
 
-  --' keep only if length is less than or equal to LEN
+  --' Keep only if length is less than or equal to LEN
   --' @metavar LEN
   --' @arg -s/--shorter-than
   --' @default null
   shorterThan :: ?U64
 
-  --' keep only if composition meets condition (e.g., 'GC > .5')
+  --' Keep only if composition meets condition (e.g., 'GC > .5')
+  --'
+  --' The fraction of an empty sequence is 0.
   --' @metavar EXPR
   --' @arg -c/--composition
   --' @default ""
   composition :: Str
 
-  --' worker threads for the per-sequence tests; 0 means one per core
+  --' Worker threads for the per-sequence tests; 0 means one per core
   --' @metavar N
   --' @arg -t/--threads
   --' @default 0
@@ -61,17 +63,19 @@ compRule :: Str -> CompRule
 compRule s ? s == "" = (str2u8 "", "<=", 1.0)
            : unwrap (parseComposition s)
 
--- Pure: test one sequence against a parsed rule.
+-- Pure: test one sequence against a parsed rule. An empty sequence has
+-- fraction 0.
 compPredicate :: CompRule -> Vector U8 -> Bool
 compPredicate (chars, op, limit) seq =
-  let fraction = toReal (countIn chars seq) / toReal (size seq)
+  let n = size seq
+      fraction = ? n == 0 = 0.0 : toReal (countIn chars seq) / toReal n
   in ? op == "<"  = fraction <  limit
      ? op == ">"  = fraction >  limit
      ? op == ">=" = fraction >= limit
      ? op == "<=" = fraction <= limit
      : False
 
---' extracts sequences meeting the given conditions
+--' Extract sequences meeting the given conditions
 --'
 --' Prints every entry by default. Multiple conditions may be selected.
 --'

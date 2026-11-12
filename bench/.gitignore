@@ -8,3 +8,5 @@ gold
 *.fa.gz
 *.fa.zst
 stages.tsv
+kernels
+ab.err

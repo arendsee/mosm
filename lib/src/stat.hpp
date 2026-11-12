@@ -15,6 +15,7 @@
 #include <type_traits>
 #include <utility>
 #include <vector>
+#include "kernels.hpp"
 
 #if defined(__unix__) || defined(__APPLE__)
 #include <unistd.h>
@@ -24,9 +25,9 @@
 // Statistics over sequence files (`mosm stat` / `mosm cstat`).
 //
 // Two families of input:
-//   * length stats operate on [(Str, U64)] = (header, length) pairs.
-//   * composition stats operate on [Vector 256 U64] = one per-sequence byte
-//     histogram each, indexed by byte value.
+//   * length stats operate on [U64], one length per sequence.
+//   * composition stats operate on [CompBatch], one per input batch: the
+//     batch's sequence lengths and its summed byte histogram.
 //
 // The display functions (statsProfile, statsSummary, ...) are `render`
 // terminal actions: they consume the collected data and write a human-readable
@@ -35,15 +36,23 @@
 // morloc signatures (see stat.loc):
 //   charHist        :: Vector U8       -> Vector 256 U64
 //   addHist         :: Vector n U64    -> Vector n U64 -> Vector n U64
-//   caseInsensitive :: Vector 256 U64  -> Vector 256 U64
-//   statsProfile    :: [Vector 256 U64] -> <IO> ()
+//   compBatch       :: Bool -> [Vector 256 U64] -> CompBatch
+//   addBatchCounts  :: Vector 256 U64 -> [CompBatch] -> Vector 256 U64
+//   statsProfile    :: [CompBatch]     -> <IO> ()
 //   statsProportionTotal :: Vector 256 U64 -> <IO> ()
 //   statsCountTableTotal  :: Vector 256 U64 -> <IO> ()
-//   cstatsSummary   :: [Vector 256 U64] -> <IO> ()
-//   statsSummary    :: [(Str, U64)]    -> <IO> ()
-//   statsHist       :: [(Str, U64)]    -> <IO> ()
-//   statsLogHist    :: [(Str, U64)]    -> <IO> ()
+//   cstatsSummary   :: [CompBatch]     -> <IO> ()
+//   statsSummary    :: [U64]           -> <IO> ()
+//   statsHist       :: [U64]           -> <IO> ()
+//   statsLogHist    :: [U64]           -> <IO> ()
 // -----------------------------------------------------------------------------
+
+// One batch of sequences: their lengths, in input order, and the byte
+// histogram summed over the batch. Mapped from the morloc record CompBatch.
+struct CompBatch {
+    std::vector<std::uint64_t> lengths;
+    std::vector<std::uint64_t> counts;
+};
 
 namespace mosm_stat {
 
@@ -73,6 +82,26 @@ inline std::vector<std::uint64_t> histLengths(
     lengths.reserve(hs.size());
     for (const auto& h : hs) lengths.push_back(histTotal(h));
     return lengths;
+}
+
+// Every sequence length, in order, over a list of batches.
+inline std::vector<std::uint64_t> batchLengths(const std::vector<CompBatch>& bs) {
+    std::size_t n = 0;
+    for (const auto& b : bs) n += b.lengths.size();
+    std::vector<std::uint64_t> out;
+    out.reserve(n);
+    for (const auto& b : bs) out.insert(out.end(), b.lengths.begin(), b.lengths.end());
+    return out;
+}
+
+// The byte histogram summed over a list of batches.
+inline std::vector<std::uint64_t> batchCounts(const std::vector<CompBatch>& bs) {
+    std::vector<std::uint64_t> tot(256, 0);
+    for (const auto& b : bs) {
+        const std::size_t n = std::min<std::size_t>(b.counts.size(), 256);
+        for (std::size_t i = 0; i < n; ++i) tot[i] += b.counts[i];
+    }
+    return tot;
 }
 
 // Linear-interpolated quantile of an already-sorted, non-empty vector.
@@ -309,9 +338,7 @@ inline std::vector<std::pair<int, std::uint64_t>> nonzeroCounts(
 
 // charHist: histogram of byte values in one sequence. Always 256 buckets.
 inline std::vector<std::uint64_t> charHist(const std::vector<std::uint8_t>& seq) {
-    std::vector<std::uint64_t> counts(256, 0);
-    for (std::uint8_t b : seq) counts[b]++;
-    return counts;
+    return mosm_kernel::charHist(seq);
 }
 
 // addHist: element-wise sum of two equal-length histograms. Tolerates unequal
@@ -337,27 +364,28 @@ inline std::vector<std::uint64_t> caseInsensitive(std::vector<std::uint64_t> h) 
     return h;
 }
 
-// statsSummary: five-number summary of sequence lengths.
-inline void statsSummary(
-    const std::vector<std::tuple<std::string, std::uint64_t>>& xs) {
-    std::vector<std::uint64_t> lengths;
-    lengths.reserve(xs.size());
-    for (const auto& t : xs) lengths.push_back(std::get<1>(t));
-    mosm_stat::printLengthSummary(std::cout, std::move(lengths));
+// compBatch: the lengths and summed histogram of one batch of per-sequence
+// histograms, with lowercase counts folded into uppercase when `ci` is set.
+inline CompBatch compBatch(bool ci, const std::vector<std::vector<std::uint64_t>>& hs) {
+    CompBatch b;
+    b.lengths = mosm_stat::histLengths(hs);
+    b.counts = mosm_stat::aggregate(hs);
+    if (ci) b.counts = caseInsensitive(std::move(b.counts));
+    return b;
 }
 
-// cstatsSummary: same summary, with lengths derived from byte histograms.
-inline void cstatsSummary(const std::vector<std::vector<std::uint64_t>>& hs) {
-    mosm_stat::printLengthSummary(std::cout, mosm_stat::histLengths(hs));
+// statsSummary: five-number summary of sequence lengths.
+inline void statsSummary(const std::vector<std::uint64_t>& lengths) {
+    mosm_stat::printLengthSummary(std::cout, lengths);
+}
+
+// cstatsSummary: the same summary over the lengths of every batch.
+inline void cstatsSummary(const std::vector<CompBatch>& bs) {
+    mosm_stat::printLengthSummary(std::cout, mosm_stat::batchLengths(bs));
 }
 
 // statsHist: horizontal ASCII histogram of sequence lengths.
-inline void statsHist(
-    const std::vector<std::tuple<std::string, std::uint64_t>>& xs) {
-    std::vector<std::uint64_t> lengths;
-    lengths.reserve(xs.size());
-    for (const auto& t : xs) lengths.push_back(std::get<1>(t));
-
+inline void statsHist(const std::vector<std::uint64_t>& lengths) {
     if (lengths.empty()) {
         std::cout << "(no sequences)\n";
         return;
@@ -392,12 +420,7 @@ inline void statsHist(
 
 // statsLogHist: horizontal ASCII histogram of log2(length), one bucket per
 // power-of-two length interval [2^k, 2^(k+1)).
-inline void statsLogHist(
-    const std::vector<std::tuple<std::string, std::uint64_t>>& xs) {
-    std::vector<std::uint64_t> lengths;
-    lengths.reserve(xs.size());
-    for (const auto& t : xs) lengths.push_back(std::get<1>(t));
-
+inline void statsLogHist(const std::vector<std::uint64_t>& lengths) {
     if (lengths.empty()) {
         std::cout << "(no sequences)\n";
         return;
@@ -434,18 +457,18 @@ inline void statsLogHist(
     mosm_stat::printBars(std::cout, labels, counts);
 }
 
-// zeroHist / addHistBatch: the seed and step of the folding form. Summing
+// zeroHist / addBatchCounts: the seed and step of the folding form. Summing
 // byte histograms needs no per-sequence data, so the fold holds one 256-slot
 // accumulator however long the stream is.
 inline std::vector<std::uint64_t> zeroHist() {
     return std::vector<std::uint64_t>(256, 0);
 }
 
-inline std::vector<std::uint64_t> addHistBatch(
+inline std::vector<std::uint64_t> addBatchCounts(
     const std::vector<std::uint64_t>& acc,
-    const std::vector<std::vector<std::uint64_t>>& batch
+    const std::vector<CompBatch>& batch
 ) {
-    return addHist(acc, mosm_stat::aggregate(batch));
+    return addHist(acc, mosm_stat::batchCounts(batch));
 }
 
 // statsProportion: proportion each byte contributes to the total character
@@ -485,8 +508,7 @@ inline void statsCountTableTotal(const std::vector<std::uint64_t>& tot) {
 // statsProfile: length summary followed by a colored vertical bar chart of
 // amino-acid composition. Its length summary needs every sequence's length,
 // so this one gathers rather than folds.
-inline void statsProfile(const std::vector<std::vector<std::uint64_t>>& hs) {
-    mosm_stat::printLengthSummary(std::cout, mosm_stat::histLengths(hs));
-    const std::vector<std::uint64_t> tot = mosm_stat::aggregate(hs);
-    mosm_stat::printProfileChart(std::cout, tot);
+inline void statsProfile(const std::vector<CompBatch>& bs) {
+    mosm_stat::printLengthSummary(std::cout, mosm_stat::batchLengths(bs));
+    mosm_stat::printProfileChart(std::cout, mosm_stat::batchCounts(bs));
 }

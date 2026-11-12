@@ -8,6 +8,7 @@
 #include <type_traits>
 #include <utility>
 #include <vector>
+#include "kernels.hpp"
 
 // -----------------------------------------------------------------------------
 // cutStream / accStream: forward-only slice and index operations over a stream
@@ -159,11 +160,7 @@ inline std::vector<std::uint64_t> charCount(const std::vector<std::uint8_t>& v) 
 // countIn: sum over `chars` of the occurrences of that byte in `seq`.
 inline std::uint64_t countIn(const std::vector<std::uint8_t>& chars,
                              const std::vector<std::uint8_t>& seq) {
-    std::uint64_t counts[256] = {0};
-    for (std::uint8_t b : seq) counts[b]++;
-    std::uint64_t k = 0;
-    for (std::uint8_t c : chars) k += counts[c];
-    return k;
+    return mosm_kernel::countIn(chars, seq);
 }
 
 // -----------------------------------------------------------------------------

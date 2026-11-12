@@ -286,7 +286,9 @@ or estimated impact on mosm. Nothing here was changed.
    - `stat`/`cstat -s` write every batch to a tmpfile OStream, close it,
      `_mlc_load` the whole list into SHM, then `from_voidstar` it into the
      heap.
-   - Cost: 0.6-1.8 s after the pass.
+   - Cost: 0.6-0.7 s after the pass for `stat`'s ~50 MB list. The
+     "1.8 s" first given for `cstat -s` was an extrapolation; measured in
+     section 8, gathering its 1.37 GB list took 11-29 s and 2.9 GB.
    - Producer and handler share a pool, so gather in memory by moving batches.
 5. **C5. IFile slice materialization (runtime).** B3 above. Stream the slice
    in sub-packet-sized pieces, or lazily fault and reuse SHM volumes, rather
@@ -356,6 +358,85 @@ the original build for `filter` (none, `-l/-s`, `-c`), `cstat -p`, `cstat -I
 6. **Bring the guards up to date.** Move `Makefile` and `bench/analyze.sh` from
    `ulimit -v` to memguard like `run.sh`. Refresh `bench/README.md` (record
    count, batch size, numbers).
+
+## 8. SIMD kernels and smaller gathers (2026-11-12)
+
+Changes, all in mosm (plan: /work/plans/mosm-simd/PLAN.md):
+
+- `countIn` and `charHist` use SSE2 kernels (`lib/src/kernels.hpp`):
+  8-bit lane counters, widened by psadbw at most every 255 blocks.
+  - countIn: rules of up to 8 characters with at most 2 distinct
+    multiplicities are counted by compare. Every other rule uses the old
+    loop.
+  - charHist: counts ACGT blocks by vector and other blocks bytewise. It
+    falls back to the old loop at the 2nd impure block within the first 16.
+- `stat` collects `[U64]` lengths, not `(header, length)` pairs.
+- `cstat` collects one `CompBatch {lengths, counts}` per input batch, not
+  one 2 KB histogram per sequence. Case folding is applied once per batch.
+- `filter -c`: an empty sequence has fraction 0 (it was NaN, so it was
+  dropped for every comparator).
+- Text output is unchanged. `-f json` output of `stat` and `cstat` changes
+  by ruling.
+
+Correctness:
+- `make test` runs the kernels against the old loops: 563k differential
+  cases, on both the SSE2 and the forced-scalar path, also clean under
+  ASan/UBSan. It also runs 38 render cases, including protein, mixed case,
+  empty input and empty records.
+- `bench/equal.sh`: OLD (1cd0cac) and NEW are byte-identical on 60
+  command/thread/input combinations over full gencode and at.faa.
+
+Kernel speed (`bench/kernels`, per-sequence calls, -O2, old and new
+alternated):
+
+| kernel | gencode (2.4 KB/seq) | at.faa (423 B/seq) |
+|---|---|---|
+| charHist | 3.4x | 0.99x |
+| countIn GC / GGC / LIV | 4.1x / 2.8x / 3.9x | 2.3x / 1.8x / 2.0x |
+| countIn, longer or multi-weight rules | 1.00x | 1.02-1.03x |
+
+End to end (`bench/ab.sh`, OLD/NEW interleaved, 5 reps, medians). Load
+was 4.8-19 (median 8.6) for the whole session, from work outside this
+container. That breaks the plan's load <= 4 rule; the rule was waived
+because the machine never went quiet. The -t 1 controls stayed within 1%.
+The -t 0 controls drifted up to 9%, so -t 0 rows are indicative only. CPU
+time is the primary figure.
+
+| gencode | wall OLD -> NEW | cpu new/old | batch label OLD -> NEW | peak RSS |
+|---|---|---|---|---|
+| stat -t 1 | 2.7 -> 0.82 s | 0.75 | 0.090 -> 0.010 | 350 -> 154 MiB |
+| cstat -s -t 1 | 26 -> 1.5 s | 0.30 | 1.35 -> 0.40 | 2867 -> 164 MiB |
+| cstat -C -t 1 | 25 -> 2.0 s | 0.33 | 1.16 -> 0.49 | 2867 -> 164 MiB |
+| cstat -p -t 1 | 1.9 -> 1.4 s | 0.83 | 1.06 -> 0.41 | same |
+| filter -c -t 1 | 3.0 -> 2.3 s | 0.82 | 1.26 -> 0.51 | same |
+| cstat -p -t 0 | 1.4 -> 1.6 s | 0.88 | 0.41 -> 0.38 | same |
+| filter -c -t 0 | 2.4 -> 2.4 s | 0.87 | 0.60 -> 0.51 | same |
+
+- at.faa: `cstat -s`/`-C` 1.3 -> 0.15 s (cpu 0.36-0.40, RSS 331 -> 125
+  MiB); `stat` 0.20 -> 0.11 s. Other at.faa runs are mostly process start.
+- Attribution: a build of NEW with the kernels forced scalar, against
+  NEW, 3 reps.
+  - Kernels alone: the -t 1 batch stage of `cstat` drops 1.15 -> 0.41 s,
+    and of `filter -c` 1.29 -> 0.41 s.
+  - At -t 0 the kernels save about 10% cpu and little wall time, because
+    the batch stage is already parallel.
+  - The rest of the `cstat -s`/`-C` and `stat` gains come from the smaller
+    gather.
+- OLD's `cstat -s` gather of 1.37 GB is spent in the runtime. strace -f -c
+  of one OLD run, summed over threads:
+  - madvise: 17 s over 2,826 calls (SHM volume pre-faulting, as in B3);
+  - close: 13.7 s over 524 calls;
+  - pwritev: 5.4 s;
+  - fdatasync: 24 us.
+  A runtime finding: a whole-list gather of a large list.
+
+Reproduce:
+```
+make test
+bench/equal.sh OLD_MOSM ./mosm bench/at.dat bench/gencode.v50.transcripts.dat
+g++ -O2 -std=c++20 -o bench/kernels bench/kernels.cpp && bench/kernels data/gencode.v50.transcripts.fa 300
+MOSM_AB_REPS=5 bench/ab.sh OLD_MOSM ./mosm bench/gencode.v50.transcripts.dat bench/at.dat
+```
 
 ## Reproduce
 

@@ -10,7 +10,7 @@ record StatsOpts where
   --' @true -I/--case-sensitive
   caseSensitive :: Bool
 
-  --' worker threads for the per-sequence work; 0 means one per core
+  --' Worker threads for the per-sequence work; 0 means one per core
   --' @metavar N
   --' @arg -t/--threads
   --' @default 0
@@ -21,88 +21,108 @@ record Cpp => StatsOpts = "struct"
 source Cpp from "src/stat.hpp"
   ( "charHist"
   , "addHist"
-  , "caseInsensitive"
+  , "compBatch"
   , "statsProfile"
   , "statsHist"
   , "statsLogHist"
   , "statsProportionTotal"
   , "statsCountTableTotal"
   , "zeroHist"
-  , "addHistBatch"
+  , "addBatchCounts"
   , "statsSummary"
   , "cstatsSummary"
   )
 
--- helpers
+--' Character composition of one batch of sequences
+record CompBatch where
+  --' Length of each sequence, in input order
+  lengths :: [U64]
+
+  --' Count of each byte value over the batch, indexed by byte
+  counts :: Vector 256 U64
+
+record Cpp => CompBatch = "CompBatch"
+
+--' Count each byte value in a sequence
 charHist :: Vector U8 -> Vector 256 U64
+
+--' Add two histograms bucket by bucket
 addHist :: Vector n U64 -> Vector n U64 -> Vector n U64
+
+--' A histogram with every bucket zero
 zeroHist :: Vector 256 U64
-addHistBatch :: Vector 256 U64 -> [Vector 256 U64] -> Vector 256 U64
-caseInsensitive :: Vector 256 U64 -> Vector 256 U64
+
+--' Add the counts of a list of batches to a histogram
+addBatchCounts :: Vector 256 U64 -> [CompBatch] -> Vector 256 U64
+
+--' Summarize one batch of per-sequence histograms
+--'
+--' Lowercase counts are folded into uppercase when the flag is set.
+compBatch :: Bool -> [Vector 256 U64] -> CompBatch
 
 
+--' Display protein profile
+statsProfile :: [CompBatch] -> <IO> ()
 
---' display protein profile
-statsProfile :: [Vector 256 U64] -> <IO> ()
-
---' write proportion of each character
+--' Write proportion of each character
 statsProportionTotal :: Vector 256 U64 -> <IO> ()
 
---' write a table of character counts
+--' Write a table of character counts
 statsCountTableTotal :: Vector 256 U64 -> <IO> ()
 
---' write 5 number summary of lengths
-cstatsSummary :: [Vector 256 U64] -> <IO> ()
+--' Write 5 number summary of lengths
+cstatsSummary :: [CompBatch] -> <IO> ()
 
--- The byte histogram of one sequence, folding case when `ci` is set. Passed
--- partially applied rather than chosen by a guard, so no closure wraps it.
-seqHistBy :: Bool -> NamedSeq -> Vector 256 U64
-seqHistBy ci x = ? ci = caseInsensitive (charHist (.bases x))
-                 : charHist (.bases x)
+-- The byte histogram of one sequence.
+seqHist :: NamedSeq -> Vector 256 U64
+seqHist x = charHist (.bases x)
 
--- Collect one byte histogram per sequence, folding case unless -I is given.
+-- One batch of sequences reduced to its composition: histograms are
+-- counted in parallel, then summed into one CompBatch.
+summarizeBatch :: ParOpts -> Bool -> [NamedSeq] -> [CompBatch]
+summarizeBatch opts ci xs = [compBatch ci (batch@pmapWith opts seqHist xs)]
+
+-- Collect the composition of every batch, folding case unless -I is given.
 --
---' calculate character-composition statistics
+--' Calculate character-composition statistics
 --' @name cstat
 --' @render -C/--profile=statsProfile
---' @render -p/--proportion=statsProportionTotal @fold=addHistBatch @init=zeroHist @combine=addHist
---' @render -c/--counts=statsCountTableTotal @fold=addHistBatch @init=zeroHist @combine=addHist
+--' @render -p/--proportion=statsProportionTotal @fold=addBatchCounts @init=zeroHist @combine=addHist
+--' @render -c/--counts=statsCountTableTotal @fold=addBatchCounts @init=zeroHist @combine=addHist
 --' @render -s/--summary=cstatsSummary @default
 cstatsCommand :: StatsOpts -> RFile -> <IO> ()
 cstatsCommand opt file = do
   Ok fi <- @open file :: <IO> (Try Str (IStream NamedSeq))
   let ci = not (.caseSensitive opt)
-  @collect (histSeqs (parOpts (.threads opt)) (seqHistBy ci) fi)
+  @collect (histSeqs (parOpts (.threads opt)) ci fi)
 
 -- The @collect producers, at concrete element types: a streaming command's
--- batch type is read off the producer's signature. Each batch is mapped in
--- parallel; `run` times the whole pass, `batch` each parallel call, `rd`
--- each pull.
-histSeqs :: ParOpts -> (NamedSeq -> Vector 256 U64) -> IStream NamedSeq -> ([Vector 256 U64] -> <IO> ()) -> <IO> ()
-histSeqs opts f fi = run@psbatch (batch@pmapWith opts f) (rd@pull fi)
+-- batch type is read off the producer's signature. `run` times the whole
+-- pass, `batch` each parallel call, `rd` each pull.
+histSeqs :: ParOpts -> Bool -> IStream NamedSeq -> ([CompBatch] -> <IO> ()) -> <IO> ()
+histSeqs opts ci fi = run@psbatch (summarizeBatch opts ci) (rd@pull fi)
 
-lengthSeqs :: ParOpts -> (NamedSeq -> (Str, U64)) -> IStream NamedSeq -> ([(Str, U64)] -> <IO> ()) -> <IO> ()
+lengthSeqs :: ParOpts -> (NamedSeq -> U64) -> IStream NamedSeq -> ([U64] -> <IO> ()) -> <IO> ()
 lengthSeqs opts f fi = run@psbatch (batch@pmapWith opts f) (rd@pull fi)
 
 
---' write 5 number summary of lengths
-statsSummary :: [(Str, U64)] -> <IO> ()
+--' Write 5 number summary of lengths
+statsSummary :: [U64] -> <IO> ()
 
---' write ascii histogram of sequence lengths
-statsHist :: [(Str, U64)] -> <IO> ()
+--' Write ascii histogram of sequence lengths
+statsHist :: [U64] -> <IO> ()
 
---' write ascii histogram of sequence log2 lengths
-statsLogHist :: [(Str, U64)] -> <IO> ()
+--' Write ascii histogram of sequence log2 lengths
+statsLogHist :: [U64] -> <IO> ()
 
--- One (header, length) pair per sequence. The explicit signature pins the
--- collected element type so it serializes concretely.
-seqLength :: NamedSeq -> (Str, U64)
-seqLength x = (.ann x, size (.bases x))
+-- The length of one sequence.
+seqLength :: NamedSeq -> U64
+seqLength x = size (.bases x)
 
--- Collect one (header, length) pair per sequence. Case sensitivity does not
--- affect lengths; only the thread count is read.
+-- Collect the length of every sequence. Case sensitivity does not affect
+-- lengths; only the thread count is read.
 --
---' calculate sequence-length statistics
+--' Calculate sequence-length statistics
 --' @name stat
 --' @render -g/--hist=statsHist
 --' @render -G/--log-hist=statsLogHist
