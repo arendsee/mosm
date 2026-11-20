@@ -3,5 +3,6 @@ data/*.faa
 mosm
 *.err
 *-build
+*.gz
 FINDINGS.md
 NOTES
