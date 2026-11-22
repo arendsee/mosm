@@ -17,9 +17,7 @@ record StatsOpts where
   threads :: Int
 
 source Cpp from "src/stat.hpp"
-  ( "charHist"
-  , "addHist"
-  , "compBatch"
+  ( "addHist"
   , "statsProfile"
   , "statsHist"
   , "statsLogHist"
@@ -31,6 +29,8 @@ source Cpp from "src/stat.hpp"
   , "cstatsSummary"
   )
 
+source Cpp from "src/stat_par.hpp" ("compBatchPar")
+
 --' Character composition of one batch of sequences
 record CompBatch where
   --' Length of each sequence, in input order
@@ -38,9 +38,6 @@ record CompBatch where
 
   --' Count of each byte value over the batch, indexed by byte
   counts :: Vector 256 U64
-
---' Count each byte value in a sequence
-charHist :: Vector U8 -> Vector 256 U64
 
 --' Add two histograms bucket by bucket
 addHist :: Vector n U64 -> Vector n U64 -> Vector n U64
@@ -51,10 +48,10 @@ zeroHist :: Vector 256 U64
 --' Add the counts of a list of batches to a histogram
 addBatchCounts :: Vector 256 U64 -> [CompBatch] -> Vector 256 U64
 
---' Summarize one batch of per-sequence histograms
+--' Summarize the composition of one batch, in parallel
 --'
 --' Lowercase counts are folded into uppercase when the flag is set.
-compBatch :: Bool -> [Vector 256 U64] -> CompBatch
+compBatchPar :: ParOpts -> Bool -> [NamedSeq] -> CompBatch
 
 
 --' Display protein profile
@@ -69,14 +66,9 @@ statsCountTableTotal :: Vector 256 U64 -> <IO> ()
 --' Write 5 number summary of lengths
 cstatsSummary :: [CompBatch] -> <IO> ()
 
--- The byte histogram of one sequence.
-seqHist :: NamedSeq -> Vector 256 U64
-seqHist x = charHist (.bases x)
-
--- One batch of sequences reduced to its composition: histograms are
--- counted in parallel, then summed into one CompBatch.
+-- One batch of sequences reduced to its composition.
 summarizeBatch :: ParOpts -> Bool -> [NamedSeq] -> [CompBatch]
-summarizeBatch opts ci xs = [compBatch ci (batch@pmapWith opts seqHist xs)]
+summarizeBatch opts ci xs = [batch@compBatchPar opts ci xs]
 
 -- Collect the composition of every batch, folding case unless -I is given.
 --

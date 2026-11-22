@@ -2,6 +2,7 @@
 #
 #   make build   build the mosm executable
 #   make test    build, run every command on test/reads.fa, diff against test/exp.txt
+#   make kernels-asan  the kernel tests under ASan and UBSan
 #   make bench   run the benchmark suite (bench/run.sh) on the gencode FASTA
 #   make analyze run the factor decomposition (bench/analyze.sh)
 #   make clean   remove build products and test/bench output
@@ -22,7 +23,7 @@ FASTA ?= data/gencode.v50.transcripts.fa
 GUARD := /work/scripts/memguard -q -m 8192 -t 900 --
 RUN := $(GUARD) ./$(EXE) --quiet
 
-.PHONY: build test kernels bench analyze clean
+.PHONY: build test kernels kernels-asan bench analyze clean
 
 build:
 	$(GUARD) env GHCRTS=-M2g morloc make -o $(EXE) $(SRC)
@@ -80,6 +81,7 @@ test: build kernels
 	diff -u $(EXP) $(OBS)
 
 KERNELS := test/kernels.sse2 test/kernels.scalar
+ASAN := -fsanitize=address,undefined -fno-sanitize-recover=all
 
 kernels: $(KERNELS)
 	for k in $(KERNELS); do $(GUARD) ./$$k || exit 1; done
@@ -90,6 +92,12 @@ test/kernels.sse2: test/kernels.cpp lib/src/kernels.hpp
 test/kernels.scalar: test/kernels.cpp lib/src/kernels.hpp
 	$(CXX) -O2 -std=c++20 -Wall -Wextra -DMOSM_FORCE_SCALAR -o $@ $<
 
+# The kernels once more under ASan and UBSan, on both paths.
+kernels-asan: test/kernels.cpp lib/src/kernels.hpp
+	$(CXX) -O1 -g -std=c++20 -Wall -Wextra $(ASAN) -o test/kernels.asan.sse2 $<
+	$(CXX) -O1 -g -std=c++20 -Wall -Wextra $(ASAN) -DMOSM_FORCE_SCALAR -o test/kernels.asan.scalar $<
+	for k in test/kernels.asan.sse2 test/kernels.asan.scalar; do $(GUARD) ./$$k || exit 1; done
+
 bench: build
 	bench/run.sh $(FASTA)
 
@@ -97,5 +105,5 @@ analyze: build
 	bench/analyze.sh $(FASTA)
 
 clean:
-	rm -rf $(EXE) $(EXE)-build $(OBS) test/*.dat $(KERNELS)
+	rm -rf $(EXE) $(EXE)-build $(OBS) test/*.dat $(KERNELS) test/kernels.asan.*
 	rm -f bench/*.dat bench/last.err bench/run.log bench/analyze.log bench/out.fa

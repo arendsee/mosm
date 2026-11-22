@@ -6,6 +6,7 @@
 //
 // usage: gold read|decomp|filter|stat|cstat|cut FILE [opts]
 //   filter [-l N] [-s N] [-c "GC > .5"]   cut A:B   cstat -p
+#include "kernels.hpp"
 #include "stat.hpp"
 
 #include <zlib.h>
@@ -265,10 +266,7 @@ int main(int argc, char** argv) {
                 for (auto& r : b) lens.push_back(r.bases.size());
                 tinner += Clock::now() - t;
             } else if (cmd == "cstat") {
-                std::vector<std::vector<std::uint64_t>> hs;
-                hs.reserve(b.size());
-                for (auto& r : b) hs.push_back(charHist(r.bases));
-                acc = addBatchCounts(acc, {compBatch(true, hs)});
+                for (auto& r : b) mosm_kernel::charHistInto(acc.data(), r.bases);
                 tinner += Clock::now() - t;
             } else if (cmd != "read") {
                 std::fprintf(stderr, "unknown command\n");
@@ -279,7 +277,7 @@ int main(int argc, char** argv) {
         }
         auto t = Clock::now();
         if (cmd == "stat") statsSummary(lens);
-        if (cmd == "cstat") statsProportionTotal(acc);
+        if (cmd == "cstat") statsProportionTotal(caseInsensitive(acc));
         std::fflush(stdout);
         tout += Clock::now() - t;
     }

@@ -1,6 +1,6 @@
 #pragma once
 
-// Byte-counting kernels for countIn and charHist. Each has a portable
+// Byte-counting kernels for countIn and charHist(Into). Each has a portable
 // scalar path and, where SSE2 is available (every x86-64), a vector path
 // that counts 16 bytes per step in 8-bit lane counters, widened by psadbw
 // at most every 255 steps. MOSM_FORCE_SCALAR selects the scalar path, for
@@ -100,13 +100,11 @@ inline std::uint64_t countIn(const std::vector<std::uint8_t>& chars,
     return k;
 }
 
-// 256-bucket byte histogram of `seq`. Runs of A, C, G and T are counted
-// 16 bytes at a time; a 16-byte block holding any other byte is counted
-// byte by byte. When 2 of the first 16 blocks hold other bytes (protein,
-// lowercase), the rest is counted byte by byte.
-inline std::vector<std::uint64_t> charHist(const std::vector<std::uint8_t>& seq) {
-    std::vector<std::uint64_t> counts(256, 0);
-    std::uint64_t* c = counts.data();
+// Add the byte counts of `seq` to the 256 buckets at `c`. Runs of A, C, G
+// and T are counted 16 bytes at a time; a 16-byte block holding any other
+// byte is counted byte by byte. When 2 of the first 16 blocks hold other
+// bytes (protein, lowercase), the rest is counted byte by byte.
+inline void charHistInto(std::uint64_t* c, const std::vector<std::uint8_t>& seq) {
     const std::uint8_t* p = seq.data();
     const std::size_t n = seq.size();
     std::size_t i = 0;
@@ -148,6 +146,12 @@ inline std::vector<std::uint64_t> charHist(const std::vector<std::uint8_t>& seq)
 #endif
 
     for (; i < n; ++i) c[p[i]]++;
+}
+
+// 256-bucket byte histogram of `seq`.
+inline std::vector<std::uint64_t> charHist(const std::vector<std::uint8_t>& seq) {
+    std::vector<std::uint64_t> counts(256, 0);
+    charHistInto(counts.data(), seq);
     return counts;
 }
 

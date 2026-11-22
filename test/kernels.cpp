@@ -37,10 +37,27 @@ static void check(const Bytes& chars, const Bytes& seq, const char* what) {
     }
 }
 
+static std::mt19937_64 accRng(20261122);
+
+// charHist, and charHistInto adding to a zero and to a random accumulator.
 static void checkHist(const Bytes& seq, const char* what) {
+    const std::vector<std::uint64_t> ref = refCharHist(seq);
     ++cases;
-    if (mosm_kernel::charHist(seq) != refCharHist(seq) && failures++ < 10) {
+    if (mosm_kernel::charHist(seq) != ref && failures++ < 10) {
         std::fprintf(stderr, "charHist %s: len %zu differs\n", what, seq.size());
+    }
+    for (bool zero : {true, false}) {
+        std::vector<std::uint64_t> acc(256, 0), want(256, 0);
+        for (std::size_t b = 0; b < 256; ++b) {
+            acc[b] = zero ? 0 : accRng() >> 8;
+            want[b] = acc[b] + ref[b];
+        }
+        mosm_kernel::charHistInto(acc.data(), seq);
+        ++cases;
+        if (acc != want && failures++ < 10) {
+            std::fprintf(stderr, "charHistInto %s (%s accumulator): len %zu differs\n", what,
+                         zero ? "zero" : "random", seq.size());
+        }
     }
 }
 

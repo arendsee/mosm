@@ -15,7 +15,6 @@
 #include <type_traits>
 #include <utility>
 #include <vector>
-#include "kernels.hpp"
 #include "mlc/types/_local/lib/stat.hpp"
 
 #if defined(__unix__) || defined(__APPLE__)
@@ -35,9 +34,7 @@
 // report to stdout, returning () (void). The nexus suppresses their () return.
 //
 // morloc signatures (see stat.loc):
-//   charHist        :: Vector U8       -> Vector 256 U64
 //   addHist         :: Vector n U64    -> Vector n U64 -> Vector n U64
-//   compBatch       :: Bool -> [Vector 256 U64] -> CompBatch
 //   addBatchCounts  :: Vector 256 U64 -> [CompBatch] -> Vector 256 U64
 //   statsProfile    :: [CompBatch]     -> <IO> ()
 //   statsProportionTotal :: Vector 256 U64 -> <IO> ()
@@ -46,6 +43,8 @@
 //   statsSummary    :: [U64]           -> <IO> ()
 //   statsHist       :: [U64]           -> <IO> ()
 //   statsLogHist    :: [U64]           -> <IO> ()
+//
+// The sourced batch summarizer, compBatchPar, is in stat_par.hpp.
 // -----------------------------------------------------------------------------
 
 using mlc::types::_local::lib::stat::CompBatch;
@@ -58,26 +57,6 @@ inline std::uint64_t histTotal(const std::vector<std::uint64_t>& h) {
     std::uint64_t t = 0;
     for (std::uint64_t c : h) t += c;
     return t;
-}
-
-// Sum a list of per-sequence histograms into one 256-bucket total.
-inline std::vector<std::uint64_t> aggregate(
-    const std::vector<std::vector<std::uint64_t>>& hs) {
-    std::vector<std::uint64_t> tot(256, 0);
-    for (const auto& h : hs) {
-        const std::size_t n = std::min<std::size_t>(h.size(), 256);
-        for (std::size_t i = 0; i < n; ++i) tot[i] += h[i];
-    }
-    return tot;
-}
-
-// The per-sequence lengths implied by a list of byte histograms.
-inline std::vector<std::uint64_t> histLengths(
-    const std::vector<std::vector<std::uint64_t>>& hs) {
-    std::vector<std::uint64_t> lengths;
-    lengths.reserve(hs.size());
-    for (const auto& h : hs) lengths.push_back(histTotal(h));
-    return lengths;
 }
 
 // Every sequence length, in order, over a list of batches.
@@ -332,11 +311,6 @@ inline std::vector<std::pair<int, std::uint64_t>> nonzeroCounts(
 // Exported (sourced) functions.
 // =============================================================================
 
-// charHist: histogram of byte values in one sequence. Always 256 buckets.
-inline std::vector<std::uint64_t> charHist(const std::vector<std::uint8_t>& seq) {
-    return mosm_kernel::charHist(seq);
-}
-
 // addHist: element-wise sum of two equal-length histograms. Tolerates unequal
 // lengths by treating the shorter as zero-padded.
 inline std::vector<std::uint64_t> addHist(const std::vector<std::uint64_t>& a,
@@ -358,16 +332,6 @@ inline std::vector<std::uint64_t> caseInsensitive(std::vector<std::uint64_t> h) 
         h[c] = 0;
     }
     return h;
-}
-
-// compBatch: the lengths and summed histogram of one batch of per-sequence
-// histograms, with lowercase counts folded into uppercase when `ci` is set.
-inline CompBatch compBatch(bool ci, const std::vector<std::vector<std::uint64_t>>& hs) {
-    CompBatch b;
-    b.lengths = mosm_stat::histLengths(hs);
-    b.counts = mosm_stat::aggregate(hs);
-    if (ci) b.counts = caseInsensitive(std::move(b.counts));
-    return b;
 }
 
 // statsSummary: five-number summary of sequence lengths.

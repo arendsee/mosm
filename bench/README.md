@@ -11,8 +11,8 @@ Two clocks:
 - `wall_s`: wall time of the whole run, pools included.
 - `batch_*`: morloc's own benchmark rows. The parallel stage of every
   streaming command is labeled `batch@...` (`batch@pfilterWith`,
-  `batch@pmapWith`; groups in `lib/filter.yaml`, `lib/stat.yaml`, row format
-  in `main.yaml`), so the pool times every call of it -- one call per batch
+  `batch@pmapWith`, `batch@compBatchPar`; groups in `lib/filter.yaml`,
+  `lib/stat.yaml`, row format in `main.yaml`), so the pool times every call of it -- one call per batch
   of the stream -- and the nexus reports count, mean, min, max and total on
   stderr at exit. Silence the rows in ordinary use with `mosm --quiet`.
 
@@ -57,6 +57,9 @@ about 16 MiB of payload. morloc 0.112.0. Medians of 3.
     filter-comp              1.486 0.514 0.288 0.493          2.656              2.052
     stat                     0.854 0.567 0.013 0.111          1.851              1.245
     cstat-p                  1.475 0.540 0.355 0.321          2.254              1.447
+
+gold's `cstat` then built one histogram per sequence; it now counts into
+one accumulator, which cuts its inner stage from about 0.39 to 0.14 s.
 
 Reading it:
 
