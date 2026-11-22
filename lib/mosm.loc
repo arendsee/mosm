@@ -14,7 +14,9 @@ type RFile = Str
 source Cpp from "src/formats.hpp" ("toFastaEntries")
 
 --' Convert to FASTA, one line per sequence
-toFastaEntries :: [NamedSeq] -> Str
+--'
+--' The text comes in pieces of about 1 MiB, each ending at an entry.
+toFastaEntries :: [NamedSeq] -> [Str]
 
 source Cpp from "src/mosm.hpp" ("charCount", "countIn", "str2u8", "psbatch", "psfilterBatch")
 
