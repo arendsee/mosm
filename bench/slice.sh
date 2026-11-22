@@ -19,7 +19,8 @@ cd "$(dirname "$0")/.."
 NS=("$@"); [ ${#NS[@]} -gt 0 ] || NS=(1000 10000 100000 200000)
 REPS=${MOSM_BENCH_REPS:-3}
 MEM=${SLICE_MEM_MIB:-4096}
-FASTA=data/gencode.v50.transcripts.fa
+. bench/fasta.sh
+FASTA=$(bench_fasta data/gencode.v50.transcripts.fa) || exit 1
 OUT=bench/slice.tsv
 ERR=bench/slice.err
 

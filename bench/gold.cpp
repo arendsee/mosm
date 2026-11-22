@@ -235,7 +235,7 @@ int main(int argc, char** argv) {
         };
 
         FastaReader rd(path);
-        std::vector<std::tuple<std::string, std::uint64_t>> lens;
+        std::vector<std::uint64_t> lens;
         std::vector<std::uint64_t> acc(256, 0);
         long idx = 0;
         for (;;) {
@@ -262,13 +262,13 @@ int main(int argc, char** argv) {
                 tout += Clock::now() - t;
                 if (cutB >= 0 && idx >= cutB) break;
             } else if (cmd == "stat") {
-                for (auto& r : b) lens.emplace_back(r.ann, r.bases.size());
+                for (auto& r : b) lens.push_back(r.bases.size());
                 tinner += Clock::now() - t;
             } else if (cmd == "cstat") {
                 std::vector<std::vector<std::uint64_t>> hs;
                 hs.reserve(b.size());
-                for (auto& r : b) hs.push_back(caseInsensitive(charHist(r.bases)));
-                acc = addHistBatch(acc, hs);
+                for (auto& r : b) hs.push_back(charHist(r.bases));
+                acc = addBatchCounts(acc, {compBatch(true, hs)});
                 tinner += Clock::now() - t;
             } else if (cmd != "read") {
                 std::fprintf(stderr, "unknown command\n");

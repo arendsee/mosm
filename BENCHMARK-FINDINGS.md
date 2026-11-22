@@ -1,5 +1,9 @@
 # mosm benchmark findings (2026-11-08)
 
+The 2026-11-21 analyses of each stage (output path, read path CPU,
+survivor copies, thread starts, cstat, fixed overhead), with prototypes and
+a newer baseline, are in /work/plans/mosm-perf.
+
 morloc 0.112.0, mosm at the working tree of 2026-11-08 (the uncommitted
 NamedSeq / bio-cpp migration). Data: `data/gencode.v50.transcripts.fa`, 1.58 GB,
 670,670 transcripts (not 1.2M as `bench/README.md` says), 1.48 G bases. 12
@@ -309,10 +313,13 @@ or estimated impact on mosm. Nothing here was changed.
    - The stream stages that do keep workers (`psfilterWith`/`psmapWith`) were
      **measured slower** in mosm (filter-none 3.67 vs 2.83 s, stat 2.16 vs
      1.48 s).
-     - Likely cause: the default shrinking schedule cuts a batch into dozens of
-       spans and sinks each one, so stdout sees about 100x more `@write` calls.
-     - Possible fix: an EvenChunks default, or a batch-preserving sink, for
-       stream stages.
+     - Refuted (2026-11-21, /work/plans/mosm-perf/03-pfilter-survivor-copies.md,
+       B3): the explanation offered here was the sink count, but an EvenChunks
+       build (12 sinks per batch instead of about 137) is just as slow. Part
+       of the gap is copies: the stream stages copy every unit result into
+       the sink and every survivor out of the batch (1.31 M mallocs each on
+       gencode). About 1.5 CPU-s at `-t 0` remains unexplained. The
+       `stat`/`psmapWith` case was not re-examined.
 9. **C9. Per-element wrapper overhead (compiler).**
    - Each element runs about 5 try frames, frame push/pop pairs and 1-3
      `std::function` indirections, which block inlining.

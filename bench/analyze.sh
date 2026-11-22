@@ -8,20 +8,23 @@
 # experiments below isolate each term by differencing commands that share all
 # but one of them.
 #
-# Usage: bench/analyze.sh [FASTA]      (default data/gencode.v50.transcripts.fa)
+# Usage: bench/analyze.sh [FASTA]      (default data/gencode.v50.transcripts.fa;
+#                                   FASTA.gz is decompressed into
+#                                   $MOSM_BENCH_CACHE, default bench/,
+#                                   when FASTA is missing)
 #   MOSM_BENCH_THREADS  thread counts for the scaling curve (default "1 2 4 8 0")
 # Prints a report; keeps the stream files it converts under bench/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-FASTA=${1:-data/gencode.v50.transcripts.fa}
+. bench/fasta.sh
+FASTA=$(bench_fasta "${1:-data/gencode.v50.transcripts.fa}") || exit 1
 THREADS=${MOSM_BENCH_THREADS:-"1 2 4 8 0"}
 STEM=bench/$(basename "${FASTA%.*}")
 Z3=$STEM.dat        # the stream file bench/run.sh uses (-z 3)
 Z0=$STEM.z0.dat     # the same stream, uncompressed
 ERR=bench/last.err
 
-[ -r "$FASTA" ] || { echo "no such FASTA: $FASTA" >&2; exit 1; }
 [ -x mosm ] || { echo "build mosm first (make build)" >&2; exit 1; }
 
 guard() { /work/scripts/memguard -q -m 8192 -t 1200 -- "$@"; }

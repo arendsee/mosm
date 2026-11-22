@@ -7,21 +7,24 @@
 #   BENCH <group> <name> <lang> <count> <mean> <min> <max> <total>
 # per main.yaml, and are folded into the results table.
 #
-# Usage: bench/run.sh [FASTA]      (default data/gencode.v50.transcripts.fa)
+# Usage: bench/run.sh [FASTA]      (default data/gencode.v50.transcripts.fa;
+#                                   FASTA.gz is decompressed into
+#                                   $MOSM_BENCH_CACHE, default bench/,
+#                                   when FASTA is missing)
 #   MOSM_BENCH_REPS=N   repetitions per command and thread count (default 3)
 #   MOSM_BENCH_THREADS  thread counts to compare (default "1 0"; 0 = nproc)
 # Writes bench/results.tsv (one row per run) and prints a summary.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-FASTA=${1:-data/gencode.v50.transcripts.fa}
+. bench/fasta.sh
+FASTA=$(bench_fasta "${1:-data/gencode.v50.transcripts.fa}") || exit 1
 REPS=${MOSM_BENCH_REPS:-3}
 THREADS=${MOSM_BENCH_THREADS:-"1 0"}
 DAT=bench/$(basename "${FASTA%.*}").dat
 OUT=bench/results.tsv
 ERR=bench/last.err
 
-[ -r "$FASTA" ] || { echo "no such FASTA: $FASTA" >&2; exit 1; }
 
 # Every build and run is capped: the compiler and the pools are under
 # development and either can allocate without bound on a novel input. The cap

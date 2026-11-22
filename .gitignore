@@ -6,3 +6,4 @@ mosm
 *.gz
 FINDINGS.md
 NOTES
+*.part.*
