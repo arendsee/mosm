@@ -5,13 +5,13 @@ import maybe-cpp (isNull, require)
 
 --' @unroll
 record FilterOpts where
-  --' Keep only if length is greater than or equal to LEN
+  --' Keep only if length is strictly greater than LEN
   --' @metavar LEN
   --' @arg -l/--longer-than
   --' @default null
   longerThan :: ?U64
 
-  --' Keep only if length is less than or equal to LEN
+  --' Keep only if length is strictly less than LEN
   --' @metavar LEN
   --' @arg -s/--shorter-than
   --' @default null

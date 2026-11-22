@@ -18,7 +18,7 @@ toFastaEntries :: [NamedSeq] -> Str
 
 source Cpp from "src/mosm.hpp" ("charCount", "countIn", "str2u8", "psbatch")
 
---' Count the occurances of each byte in a byte vector
+--' Count the occurrences of each byte in a byte vector
 charCount :: Vector U8 -> Vector 256 U64
 
 --' Sum, over a list of bytes, of each byte's count in a sequence
