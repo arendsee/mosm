@@ -2,3 +2,5 @@ obs.txt
 reads.dat
 kernels.sse2
 kernels.scalar
+kernels.asan.*
+psfilter
