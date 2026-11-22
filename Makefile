@@ -23,7 +23,7 @@ FASTA ?= data/gencode.v50.transcripts.fa
 GUARD := /work/scripts/memguard -q -m 8192 -t 900 --
 RUN := $(GUARD) ./$(EXE) --quiet
 
-.PHONY: build test kernels kernels-asan bench analyze clean
+.PHONY: build test kernels kernels-asan psfilter bench analyze clean
 
 build:
 	$(GUARD) env GHCRTS=-M2g morloc make -o $(EXE) $(SRC)
@@ -32,8 +32,9 @@ build:
 # error path, so a change in the Try handling shows up as a diff. The stream
 # file is rebuilt from the fixture each run; --quiet keeps the BENCH rows out.
 # The byte-counting kernels are checked against plain loops first, once on
-# their vector path and once forced onto the scalar one.
-test: build kernels
+# their vector path and once forced onto the scalar one, and psfilterBatch
+# against plain loops.
+test: build kernels psfilter
 	: > $(OBS)
 	$(RUN) -f packet -z 3 convert $(FIX) > test/reads.dat
 	$(RUN) -f packet -z 3 convert test/prot.fa > test/prot.dat
@@ -78,9 +79,11 @@ test: build kernels
 	echo '# cstat -C (mixed case)'      >> $(OBS); $(RUN) cstat -C test/mixed.dat         >> $(OBS)
 	echo '# cstat -I -C -t 1 (mixed case)' >> $(OBS); $(RUN) cstat -I -C -t 1 test/mixed.dat >> $(OBS)
 	echo '# filter -c "gc > .2" (mixed case)' >> $(OBS); $(RUN) filter -c 'gc > .2' test/mixed.dat | grep '>' >> $(OBS)
+	echo '# filter -c "GC > .45" -t 1, whole output' >> $(OBS); $(RUN) filter -c 'GC > .45' -t 1 test/reads.dat | sha256sum >> $(OBS)
 	diff -u $(EXP) $(OBS)
 
 KERNELS := test/kernels.sse2 test/kernels.scalar
+PSFILTER := test/psfilter
 ASAN := -fsanitize=address,undefined -fno-sanitize-recover=all
 
 kernels: $(KERNELS)
@@ -91,6 +94,12 @@ test/kernels.sse2: test/kernels.cpp lib/src/kernels.hpp
 
 test/kernels.scalar: test/kernels.cpp lib/src/kernels.hpp
 	$(CXX) -O2 -std=c++20 -Wall -Wextra -DMOSM_FORCE_SCALAR -o $@ $<
+
+psfilter: $(PSFILTER)
+	$(GUARD) ./$(PSFILTER)
+
+test/psfilter: test/psfilter.cpp lib/src/mosm.hpp
+	$(CXX) -O2 -std=c++20 -Wall -Wextra -o $@ $<
 
 # The kernels once more under ASan and UBSan, on both paths.
 kernels-asan: test/kernels.cpp lib/src/kernels.hpp
@@ -105,5 +114,5 @@ analyze: build
 	bench/analyze.sh $(FASTA)
 
 clean:
-	rm -rf $(EXE) $(EXE)-build $(OBS) test/*.dat $(KERNELS) test/kernels.asan.*
+	rm -rf $(EXE) $(EXE)-build $(OBS) test/*.dat $(KERNELS) test/kernels.asan.* $(PSFILTER)
 	rm -f bench/*.dat bench/last.err bench/run.log bench/analyze.log bench/out.fa

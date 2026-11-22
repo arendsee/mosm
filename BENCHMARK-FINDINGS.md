@@ -23,8 +23,9 @@ load 3-4 (section 3).
   - **`wall_s`**: wall time of the whole process, including nexus and pool
     start, open, pull, compute, render and write to /dev/null.
   - **`batch_*`**: the morloc benchmark label on the per-batch parallel call
-    (`batch@pfilterWith` / `batch@pmapWith`). This is per-batch compute only:
-    98 calls, one per 16 MiB sub-packet.
+    (`batch@pfilterWith` / `batch@pmapWith` then; now `batch@pmapWith`, and
+    `batch@compBatchPar` for cstat). This is per-batch compute only: 98
+    calls, one per 16 MiB sub-packet.
 - The reported "speedup" is the median wall time at `-t 1` divided by the one
   at `-t 0`.
 

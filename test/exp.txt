@@ -303,3 +303,5 @@ LVGAIPFYWSEKDRTNQHMCU
 # filter -c "gc > .2" (mixed case)
 >soft-masked
 >lower
+# filter -c "GC > .45" -t 1, whole output
+7e6311a9074a462789be3fce3e5c8a3a2c65ff7befe7ef3fe7e0af25d8fc8111  -

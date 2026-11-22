@@ -102,7 +102,7 @@ filterCommand opts file = do
 
   @collect (filterSeqs (parOpts (.threads opts)) f fi)
 
--- The @collect producer. Each batch is filtered in parallel; `run` times the whole pass, `batch` each parallel call, `rd`
--- each pull.
+-- The @collect producer. Each batch's predicate runs in parallel; `run`
+-- times the whole pass, `batch` each predicate pass, `rd` each pull.
 filterSeqs :: ParOpts -> (NamedSeq -> Bool) -> IStream NamedSeq -> ([NamedSeq] -> <IO> ()) -> <IO> ()
-filterSeqs opts p fi = run@psbatch (batch@pfilterWith opts p) (rd@pull fi)
+filterSeqs opts p fi = run@psfilterBatch (batch@pmapWith opts p) (rd@pull fi)
