@@ -61,11 +61,18 @@ ls -lL "$DAT" bench/*.gz bench/*.zst | awk '{print $5, $NF}' >&2
 lab() { awk -F'\t' -v g="$1" '$1=="BENCH" && $2==g {printf "%.3f", $9; f=1} END{if(!f) printf "-"}' "$ERR"; }
 gst() { awk -F'\t' -v k="$1" '$1=="GOLD"{for(i=1;i<=NF;i++){split($i,a,"="); if(a[1]==k){printf "%s", a[2]; f=1}}} END{if(!f) printf "-"}' "$ERR"; }
 wall() {
-    local t0=$EPOCHREALTIME
-    if ! guard "$@" > /dev/null 2> "$ERR"; then
+    local w
+    if ! w=$(guard python3 -I -c '
+import subprocess, sys, time
+t = time.monotonic()
+with open(sys.argv[1], "wb") as err:
+    rc = subprocess.call(sys.argv[2:], stdout=subprocess.DEVNULL, stderr=err)
+print(f"{time.monotonic() - t:.3f}")
+sys.exit(rc)
+' "$ERR" "$@"); then
         grep -v '^BENCH' "$ERR" | head -n 3 >&2; printf FAIL; return
     fi
-    awk -v a="$t0" -v b="$EPOCHREALTIME" 'BEGIN{printf "%.3f", b-a}'
+    printf '%s' "$w"
 }
 row() { (IFS=$'\t'; echo "$*") >> "$OUT"; }
 

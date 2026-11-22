@@ -33,17 +33,23 @@ ERR=bench/last.err
 guard() { /work/scripts/memguard -m 8192 -t 1200 -- "$@"; }
 
 # Wall-clock a command whose stdout is discarded; BENCH rows land in $ERR.
-# A failed run prints FAIL, and its error goes to stderr.
+# The clock runs inside memguard, so its polling interval does not round the
+# wall time. A failed run prints FAIL, and its error goes to stderr.
 timed() {
-    local t0 t1
-    t0=$EPOCHREALTIME
-    if ! guard "$@" > /dev/null 2> "$ERR"; then
+    local w
+    if ! w=$(guard python3 -I -c '
+import subprocess, sys, time
+t = time.monotonic()
+with open(sys.argv[1], "wb") as err:
+    rc = subprocess.call(sys.argv[2:], stdout=subprocess.DEVNULL, stderr=err)
+print(f"{time.monotonic() - t:.3f}")
+sys.exit(rc)
+' "$ERR" "$@"); then
         grep -v '^BENCH' "$ERR" | head -n 3 >&2
         printf 'FAIL'
         return
     fi
-    t1=$EPOCHREALTIME
-    awk -v a="$t0" -v b="$t1" 'BEGIN { printf "%.3f", b - a }'
+    printf '%s' "$w"
 }
 
 # The batch rows of the last run: "<count>\t<mean>\t<total>", or "-\t-\t-".
