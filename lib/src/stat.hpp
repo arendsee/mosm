@@ -16,6 +16,7 @@
 #include <utility>
 #include <vector>
 #include "kernels.hpp"
+#include "mlc/types/_local/lib/stat.hpp"
 
 #if defined(__unix__) || defined(__APPLE__)
 #include <unistd.h>
@@ -47,12 +48,7 @@
 //   statsLogHist    :: [U64]           -> <IO> ()
 // -----------------------------------------------------------------------------
 
-// One batch of sequences: their lengths, in input order, and the byte
-// histogram summed over the batch. Mapped from the morloc record CompBatch.
-struct CompBatch {
-    std::vector<std::uint64_t> lengths;
-    std::vector<std::uint64_t> counts;
-};
+using mlc::types::_local::lib::stat::CompBatch;
 
 namespace mosm_stat {
 

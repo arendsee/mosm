@@ -16,8 +16,6 @@ record StatsOpts where
   --' @default 0
   threads :: Int
 
-record Cpp => StatsOpts = "struct"
-
 source Cpp from "src/stat.hpp"
   ( "charHist"
   , "addHist"
@@ -40,8 +38,6 @@ record CompBatch where
 
   --' Count of each byte value over the batch, indexed by byte
   counts :: Vector 256 U64
-
-record Cpp => CompBatch = "CompBatch"
 
 --' Count each byte value in a sequence
 charHist :: Vector U8 -> Vector 256 U64
@@ -90,15 +86,14 @@ summarizeBatch opts ci xs = [compBatch ci (batch@pmapWith opts seqHist xs)]
 --' @render -p/--proportion=statsProportionTotal @fold=addBatchCounts @init=zeroHist @combine=addHist
 --' @render -c/--counts=statsCountTableTotal @fold=addBatchCounts @init=zeroHist @combine=addHist
 --' @render -s/--summary=cstatsSummary @default
-cstatsCommand :: StatsOpts -> RFile -> <IO> ()
+cstatsCommand :: StatsOpts -> RFile -> <IO> (Collect CompBatch)
 cstatsCommand opt file = do
   Ok fi <- @open file :: <IO> (Try Str (IStream NamedSeq))
   let ci = not (.caseSensitive opt)
   @collect (histSeqs (parOpts (.threads opt)) ci fi)
 
--- The @collect producers, at concrete element types: a streaming command's
--- batch type is read off the producer's signature. `run` times the whole
--- pass, `batch` each parallel call, `rd` each pull.
+-- The @collect producers. `run` times the whole pass, `batch` each parallel
+-- call, `rd` each pull.
 histSeqs :: ParOpts -> Bool -> IStream NamedSeq -> ([CompBatch] -> <IO> ()) -> <IO> ()
 histSeqs opts ci fi = run@psbatch (summarizeBatch opts ci) (rd@pull fi)
 
@@ -127,7 +122,7 @@ seqLength x = size (.bases x)
 --' @render -g/--hist=statsHist
 --' @render -G/--log-hist=statsLogHist
 --' @render -s/--summary=statsSummary @default
-statsCommand :: StatsOpts -> RFile -> <IO> ()
+statsCommand :: StatsOpts -> RFile -> <IO> (Collect U64)
 statsCommand opt file = do
   Ok fi <- @open file :: <IO> (Try Str (IStream NamedSeq))
   @collect (lengthSeqs (parOpts (.threads opt)) seqLength fi)

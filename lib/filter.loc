@@ -31,8 +31,6 @@ record FilterOpts where
   --' @default 0
   threads :: Int
 
-record Cpp => FilterOpts = "struct"
-
 -- Accept a leading-dot ratio like `.5` by prefixing a zero (`0.5`); morloc's
 -- number syntax (and @read) require a digit before the decimal point.
 normalizeLeadingDot :: Str -> Str
@@ -85,7 +83,7 @@ compPredicate (chars, op, limit) seq =
 --'
 --' @name filter
 --' @render -f/--fasta=toFastaEntries @stream @default
-filterCommand :: FilterOpts -> RFile -> <IO> ()
+filterCommand :: FilterOpts -> RFile -> <IO> (Collect NamedSeq)
 filterCommand opts file = do
   Ok fi <- @open file :: <IO> (Try Str (IStream NamedSeq))
 
@@ -104,9 +102,7 @@ filterCommand opts file = do
 
   @collect (filterSeqs (parOpts (.threads opts)) f fi)
 
--- The @collect producer, at the concrete element type: a streaming command's
--- batch type is read off the producer's signature. Each batch is filtered
--- in parallel; `run` times the whole pass, `batch` each parallel call, `rd`
+-- The @collect producer. Each batch is filtered in parallel; `run` times the whole pass, `batch` each parallel call, `rd`
 -- each pull.
 filterSeqs :: ParOpts -> (NamedSeq -> Bool) -> IStream NamedSeq -> ([NamedSeq] -> <IO> ()) -> <IO> ()
 filterSeqs opts p fi = run@psbatch (batch@pfilterWith opts p) (rd@pull fi)

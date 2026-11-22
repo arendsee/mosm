@@ -4,7 +4,7 @@ import root-cpp
 import text-cpp
 import vector-cpp
 import parallel-cpp
-import convert-cpp
+import bio/convert-cpp
 
 --' A readable filename
 --' @check.path r

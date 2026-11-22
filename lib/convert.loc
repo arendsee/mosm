@@ -9,8 +9,5 @@ convertCommand ::
   --' Fasta file
   --' @check.path r
   --' @stdin
-  Str -> <IO> ()
-convertCommand fastafile = do
-  o <- @stdout :: <IO> (OStream NamedSeq)
-  run@readFasta fastafile (sink 3 o)
-  @close o
+  Str -> <IO> (Collect NamedSeq)
+convertCommand fastafile = @stdout (\o -> run@readFasta fastafile (sink 3 o))

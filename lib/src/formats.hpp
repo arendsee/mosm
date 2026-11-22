@@ -1,6 +1,6 @@
 #pragma once
 
-#include "bio-cpp/bio.hpp"
+#include "bio/bio-cpp/bio.hpp"
 
 #include <cstddef>
 #include <cstdint>

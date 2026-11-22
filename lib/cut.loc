@@ -9,7 +9,7 @@ type Slice = Str
 --' emulates UNIX cut command, where fields are entries
 --' @name cut
 --' @render -f/--fasta=toFastaEntries @stream @default
-cutCommand :: Slice -> RFile -> <IO> ()
+cutCommand :: Slice -> RFile -> <IO> (Collect NamedSeq)
 cutCommand sliceStr filename =
   let parts = split ":" sliceStr
   in ? size parts == 1 =
