@@ -16,7 +16,7 @@ source Cpp from "src/formats.hpp" ("toFastaEntries")
 --' Convert to FASTA, one line per sequence
 toFastaEntries :: [NamedSeq] -> Str
 
-source Cpp from "src/mosm.hpp" ("charCount", "countIn", "str2u8", "psbatch", "psfilterBatch")
+source Cpp from "src/mosm.hpp" ("charCount", "countIn", "str2u8", "psbatch")
 
 --' Count the occurrences of each byte in a byte vector
 charCount :: Vector U8 -> Vector 256 U64
@@ -29,23 +29,14 @@ str2u8 :: Str -> Vector U8
 
 --' Apply a batch function to every batch of a stream
 --'
---' The batch function decides what happens inside a batch: `map f` or a
---' parallel combinator such as `pmapWith opts f`. For a filter use
---' `psfilterBatch`. Empty results are not forwarded.
+--' The batch function decides what happens inside a batch: `filter p`,
+--' `map f`, or one of the parallel combinators (`pfilterWith opts p`,
+--' `pmapWith opts f`). Each batch is given to it, so a combinator that
+--' can reuse its input does. Empty results are not forwarded.
 psbatch
   :: ([a] -> [b])       -- transform one batch
   -> <IO> [a]           -- pull from stream, see `pull`
   -> ([b] -> <IO> ())   -- write to output stream
-  -> <IO> ()
-
---' Filter every batch of a stream by keep flags
---'
---' The flag function gives one keep flag per element of a batch, e.g.
---' `pmapWith opts p`. Batches with no survivors are not forwarded.
-psfilterBatch
-  :: ([a] -> [Bool])    -- keep flags for one batch
-  -> <IO> [a]           -- pull from stream, see `pull`
-  -> ([a] -> <IO> ())   -- write to output stream
   -> <IO> ()
 
 --' Options for the parallel combinators given a thread count, where 0

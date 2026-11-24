@@ -179,37 +179,12 @@ inline void psbatch(Fn f, Next next, Sink write_out) {
     for (;;) {
         auto batch = next();
         if (batch.empty()) break;
+#ifdef MLC_GIVE
+        auto out = mlc::give(f, std::move(batch));
+#else
         auto out = f(std::move(batch));
+#endif
         if (!out.empty()) write_out(std::move(out));
     }
 }
 
-// -----------------------------------------------------------------------------
-// psfilterBatch: psbatch specialised to a filter: `flags` gives one keep flag
-// per element of a batch; the kept elements form the output batch.
-//
-// morloc signature (see mosm.loc):
-//   psfilterBatch :: ([a] -> [Bool]) -> <IO> [a] -> ([a] -> <IO> ()) -> <IO> ()
-// -----------------------------------------------------------------------------
-template <class Flags, class Next, class Sink>
-    requires std::is_move_constructible_v<typename std::invoke_result_t<Next&>::value_type>
-inline void psfilterBatch(Flags flags, Next next, Sink write_out) {
-    for (;;) {
-        auto batch = next();
-        if (batch.empty()) break;
-        const auto keep = flags(std::as_const(batch));
-        if (keep.size() != batch.size()) {
-            throw std::runtime_error("psfilterBatch: " + std::to_string(keep.size()) + " flags for a batch of " +
-                                     std::to_string(batch.size()));
-        }
-        std::size_t kept = 0;
-        for (std::size_t j = 0; j < keep.size(); ++j) kept += keep[j] ? 1 : 0;
-        if (kept == 0) continue;
-        decltype(batch) out;
-        out.reserve(kept);
-        for (std::size_t j = 0; j < batch.size(); ++j) {
-            if (keep[j]) out.push_back(std::move(batch[j]));
-        }
-        write_out(std::move(out));
-    }
-}

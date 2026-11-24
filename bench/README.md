@@ -15,12 +15,11 @@ Two clocks:
   format in `main.yaml`), so the pool times every call of it -- one call per batch
   of the stream -- and the nexus reports count, mean, min, max and total on
   stderr at exit. Silence the rows in ordinary use with `mosm --quiet`.
-  For `filter` the label covers the predicate pass only; moving the
-  survivors into the output batch falls in the out stage.
+  For `filter` the label covers the whole `pfilterWith` call, which
+  moves the survivors of the batch it is given.
 
 Two more labels split a run: `rd@pull` times each pull of a batch (read,
-decompress, decode) and `run@psbatch` (`run@psfilterBatch` for filter) the
-whole streaming pass (it ends when the last batch is queued, not written;
+decompress, decode) and `run@psbatch` the whole streaming pass (it ends when the last batch is queued, not written;
 BENCHMARK-FINDINGS.md, C10).
 `bench/stages.sh` uses them to report read, inner and out stages beside a
 conventional C++ baseline (`bench/gold.cpp`) on plain, gzip and zstd FASTA.
