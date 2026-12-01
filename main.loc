@@ -4,17 +4,16 @@ module mosm
   , filterCommand
   , statsCommand
   , cstatsCommand
-  -- , subseqCommand
+  -- , grep
   -- , consensus
   -- , wc
-  -- , grep
-  -- , permute
-  -- , reverse
-  -- , sample
   -- , sniff
   -- , sort
-  -- , tail
+  -- , permute
+  -- , sample
   -- , translate
+  -- , reverse
+  -- , subseq
   -- , uniq
   )
 

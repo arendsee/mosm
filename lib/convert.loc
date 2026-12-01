@@ -4,7 +4,11 @@ import .lib.mosm
 
 
 --' Convert FASTA format to a new form
+--'
 --' @name convert
+--' @epilogue
+--' Examples:
+--'   mosm -f packet -z 3 convert myfile.fa > myfile.dat
 convertCommand ::
   --' Fasta file
   --' @check.path r

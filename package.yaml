@@ -1,0 +1,11 @@
+name: mosm
+version: 0.1.0
+homepage: "https://github.com/arendsee/mosm"
+synopsis: A simple CLI tool for FASTA manipulation
+description: See README
+category: bioinformatics
+license: MIT
+author: "Zebulun Arendsee"
+maintainer: "z@morloc.io"
+github: "https://github.com/arendsee/mosm"
+bug-reports: "https://github.com/arendsee/mosm/issues"

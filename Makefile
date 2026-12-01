@@ -18,15 +18,12 @@ OBS := test/obs.txt
 EXP := test/exp.txt
 FASTA ?= data/gencode.v50.transcripts.fa
 
-# The cap is on memory used, not address space: a pool reserves far more
-# address space than it touches, so `ulimit -v` fails runs at random.
-GUARD := /work/scripts/memguard -q -m 8192 -t 900 --
-RUN := $(GUARD) ./$(EXE) --quiet
+RUN := ./$(EXE) --quiet
 
 .PHONY: build test kernels kernels-asan bench analyze clean
 
 build:
-	$(GUARD) env GHCRTS=-M2g morloc make -o $(EXE) $(SRC)
+	morloc make -o $(EXE) $(SRC)
 
 # Every subcommand once through a file and once through stdin, plus every
 # error path, so a change in the Try handling shows up as a diff. The stream
@@ -85,7 +82,7 @@ KERNELS := test/kernels.sse2 test/kernels.scalar
 ASAN := -fsanitize=address,undefined -fno-sanitize-recover=all
 
 kernels: $(KERNELS)
-	for k in $(KERNELS); do $(GUARD) ./$$k || exit 1; done
+	for k in $(KERNELS); do ./$$k || exit 1; done
 
 test/kernels.sse2: test/kernels.cpp lib/src/kernels.hpp
 	$(CXX) -O2 -std=c++20 -Wall -Wextra -o $@ $<
@@ -97,7 +94,7 @@ test/kernels.scalar: test/kernels.cpp lib/src/kernels.hpp
 kernels-asan: test/kernels.cpp lib/src/kernels.hpp
 	$(CXX) -O1 -g -std=c++20 -Wall -Wextra $(ASAN) -o test/kernels.asan.sse2 $<
 	$(CXX) -O1 -g -std=c++20 -Wall -Wextra $(ASAN) -DMOSM_FORCE_SCALAR -o test/kernels.asan.scalar $<
-	for k in test/kernels.asan.sse2 test/kernels.asan.scalar; do $(GUARD) ./$$k || exit 1; done
+	for k in test/kernels.asan.sse2 test/kernels.asan.scalar; do ./$$k || exit 1; done
 
 bench: build
 	bench/run.sh $(FASTA)

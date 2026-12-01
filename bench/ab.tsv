@@ -1,321 +1,161 @@
 build	input	cmd	threads	rep	load1	wall	cpu	rss_mib	rd	batch	run	rc
-old	gencode.v50.transcripts.dat	stat	0	1	19.16	4.284	4.126	359	1.213	0.427	2.547	0
-new	gencode.v50.transcripts.dat	stat	0	1	19.31	2.064	2.931	155	1.231	0.305	1.834	0
-old	gencode.v50.transcripts.dat	stat	1	1	19.31	5.425	3.806	350	1.301	0.229	2.263	0
-new	gencode.v50.transcripts.dat	stat	1	1	19.28	1.858	2.726	154	1.258	0.020	1.610	0
-old	gencode.v50.transcripts.dat	stat -g	0	1	19.10	3.802	4.002	353	1.246	0.511	2.391	0
-new	gencode.v50.transcripts.dat	stat -g	0	1	19.10	1.049	2.655	145	0.693	0.100	0.943	0
-old	gencode.v50.transcripts.dat	stat -g	1	1	17.97	2.230	3.233	345	0.675	0.118	1.032	0
-new	gencode.v50.transcripts.dat	stat -g	1	1	17.97	1.330	2.438	144	0.676	0.014	0.837	0
-old	gencode.v50.transcripts.dat	cstat -p	0	1	17.97	1.587	4.848	261	0.691	0.431	1.499	0
-new	gencode.v50.transcripts.dat	cstat -p	0	1	17.97	1.571	4.389	272	0.660	0.384	1.476	0
-old	gencode.v50.transcripts.dat	cstat -p	1	1	17.97	2.406	3.778	160	0.657	1.224	2.332	0
-new	gencode.v50.transcripts.dat	cstat -p	1	1	16.85	1.640	3.171	161	0.687	0.458	1.578	0
-old	gencode.v50.transcripts.dat	cstat -s	0	1	16.85	13.680	12.506	2913	0.842	0.612	2.513	0
-new	gencode.v50.transcripts.dat	cstat -s	0	1	16.96	2.222	4.805	199	0.918	0.431	2.031	0
-old	gencode.v50.transcripts.dat	cstat -s	1	1	16.96	20.468	10.952	2867	0.824	1.382	3.153	0
-new	gencode.v50.transcripts.dat	cstat -s	1	1	13.90	1.538	2.973	164	0.571	0.399	1.327	0
-old	gencode.v50.transcripts.dat	cstat -C	0	1	12.95	19.383	10.824	2911	0.638	0.365	1.811	0
-new	gencode.v50.transcripts.dat	cstat -C	0	1	10.04	1.391	4.210	193	0.578	0.297	1.242	0
-old	gencode.v50.transcripts.dat	cstat -C	1	1	10.04	21.848	10.322	2867	0.618	1.113	2.449	0
-new	gencode.v50.transcripts.dat	cstat -C	1	1	11.45	2.188	3.540	164	0.809	0.605	1.983	0
-old	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	1	11.65	2.852	5.502	204	0.698	0.768	2.567	0
-new	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	1	11.65	2.540	4.775	204	0.769	0.605	2.455	0
-old	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	1	11.92	3.098	4.935	204	0.697	1.337	3.010	0
-new	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	1	11.53	2.267	4.042	203	0.701	0.511	2.177	0
-old	gencode.v50.transcripts.dat	control:filter	0	1	11.53	2.774	4.813	205	0.700	0.583	2.659	0
-new	gencode.v50.transcripts.dat	control:filter	0	1	11.08	2.680	4.750	206	0.680	0.524	2.566	0
-old	gencode.v50.transcripts.dat	control:filter	1	1	11.08	2.690	4.680	205	0.675	0.455	2.572	0
-new	gencode.v50.transcripts.dat	control:filter	1	1	10.84	2.653	4.694	205	0.687	0.448	2.553	0
-old	gencode.v50.transcripts.dat	control:filter -l 1000	0	1	10.84	2.937	4.591	204	0.690	0.522	2.475	0
-new	gencode.v50.transcripts.dat	control:filter -l 1000	0	1	11.01	3.422	4.516	204	0.689	0.480	2.529	0
-old	gencode.v50.transcripts.dat	control:filter -l 1000	1	1	11.81	2.329	4.306	203	0.678	0.364	2.245	0
-new	gencode.v50.transcripts.dat	control:filter -l 1000	1	1	11.81	2.251	4.204	204	0.655	0.352	2.166	0
-old	at.dat	stat	0	1	11.34	0.231	0.255	83	0.048	0.007	0.080	0
-new	at.dat	stat	0	1	11.34	0.131	0.204	77	0.052	0.003	0.070	0
-old	at.dat	stat	1	1	11.34	0.210	0.238	83	0.047	0.010	0.079	0
-new	at.dat	stat	1	1	11.34	0.129	0.203	76	0.054	0.001	0.073	0
-old	at.dat	stat -g	0	1	11.34	0.214	0.247	85	0.071	0.014	0.111	0
-new	at.dat	stat -g	0	1	11.34	0.139	0.207	76	0.050	0.005	0.079	0
-old	at.dat	stat -g	1	1	11.34	0.179	0.247	83	0.047	0.011	0.081	0
-new	at.dat	stat -g	1	1	11.34	0.126	0.199	76	0.048	0.001	0.068	0
-old	at.dat	cstat -p	0	1	11.34	0.162	0.321	128	0.052	0.018	0.093	0
-new	at.dat	cstat -p	0	1	11.34	0.155	0.318	126	0.046	0.019	0.095	0
-old	at.dat	cstat -p	1	1	11.34	0.208	0.279	124	0.050	0.059	0.131	0
-new	at.dat	cstat -p	1	1	11.08	0.184	0.260	124	0.045	0.049	0.118	0
-old	at.dat	cstat -s	0	1	11.08	1.828	0.762	331	0.050	0.024	0.196	0
-new	at.dat	cstat -s	0	1	11.08	0.610	0.345	125	0.054	0.018	0.102	0
-old	at.dat	cstat -s	1	1	11.08	1.252	0.793	282	0.049	0.070	0.269	0
-new	at.dat	cstat -s	1	1	10.83	0.233	0.279	125	0.075	0.051	0.155	0
-old	at.dat	cstat -C	0	1	10.83	1.415	0.874	333	0.052	0.025	0.216	0
-new	at.dat	cstat -C	0	1	10.83	0.201	0.306	125	0.064	0.028	0.128	0
-old	at.dat	cstat -C	1	1	10.83	1.682	0.765	281	0.052	0.094	0.280	0
-new	at.dat	cstat -C	1	1	10.83	0.501	0.283	125	0.050	0.048	0.124	0
-old	at.dat	filter -c GC_>_.45	0	1	10.60	0.233	0.251	76	0.072	0.011	0.097	0
-new	at.dat	filter -c GC_>_.45	0	1	10.60	0.446	0.226	76	0.063	0.005	0.079	0
-old	at.dat	filter -c GC_>_.45	1	1	10.60	0.241	0.234	76	0.080	0.015	0.110	0
-new	at.dat	filter -c GC_>_.45	1	1	10.60	0.147	0.212	76	0.065	0.008	0.087	0
-old	at.dat	control:filter	0	1	10.60	0.285	0.382	165	0.054	0.024	0.175	0
-new	at.dat	control:filter	0	1	10.60	1.105	0.379	165	0.058	0.025	0.192	0
-old	at.dat	control:filter	1	1	10.60	0.260	0.355	165	0.041	0.016	0.156	0
-new	at.dat	control:filter	1	1	10.60	0.252	0.350	165	0.050	0.020	0.165	0
-old	at.dat	control:filter -l 1000	0	1	10.55	0.182	0.262	78	0.076	0.015	0.109	0
-new	at.dat	control:filter -l 1000	0	1	10.55	0.205	0.229	78	0.076	0.014	0.121	0
-old	at.dat	control:filter -l 1000	1	1	10.55	0.161	0.218	79	0.064	0.004	0.088	0
-new	at.dat	control:filter -l 1000	1	1	10.55	0.130	0.212	78	0.051	0.004	0.070	0
-new	gencode.v50.transcripts.dat	stat	0	2	10.55	1.210	2.683	154	0.719	0.127	1.030	0
-old	gencode.v50.transcripts.dat	stat	0	2	10.55	2.205	3.600	355	0.691	0.171	1.150	0
-new	gencode.v50.transcripts.dat	stat	1	2	10.19	0.935	2.441	154	0.643	0.011	0.786	0
-old	gencode.v50.transcripts.dat	stat	1	2	10.19	2.734	3.281	350	0.651	0.118	1.017	0
-new	gencode.v50.transcripts.dat	stat -g	0	2	10.19	1.081	2.622	145	0.692	0.119	0.971	0
-old	gencode.v50.transcripts.dat	stat -g	0	2	9.85	1.994	3.479	350	0.641	0.155	1.051	0
-new	gencode.v50.transcripts.dat	stat -g	1	2	9.85	0.887	2.389	144	0.644	0.011	0.789	0
-old	gencode.v50.transcripts.dat	stat -g	1	2	9.85	3.050	3.189	345	0.657	0.127	1.039	0
-new	gencode.v50.transcripts.dat	cstat -p	0	2	9.70	1.615	4.326	267	0.680	0.381	1.514	0
-old	gencode.v50.transcripts.dat	cstat -p	0	2	9.70	1.435	4.798	259	0.639	0.405	1.334	0
-new	gencode.v50.transcripts.dat	cstat -p	1	2	9.17	1.443	2.955	161	0.601	0.422	1.389	0
-old	gencode.v50.transcripts.dat	cstat -p	1	2	9.17	1.857	3.557	161	0.548	1.021	1.805	0
-new	gencode.v50.transcripts.dat	cstat -s	0	2	9.17	1.313	4.268	200	0.546	0.272	1.168	0
-old	gencode.v50.transcripts.dat	cstat -s	0	2	8.59	32.745	1.814	60	0.625	0.353	3.280	0
-new	gencode.v50.transcripts.dat	cstat -s	1	2	11.38	3.111	4.015	164	1.259	0.896	2.869	0
-old	gencode.v50.transcripts.dat	cstat -s	1	2	12.39	36.547	2.171	60	1.125	2.005	8.783	0
-new	gencode.v50.transcripts.dat	cstat -C	0	2	13.70	3.382	4.575	212	1.348	0.820	3.211	0
-old	gencode.v50.transcripts.dat	cstat -C	0	2	14.37	24.705	12.344	2920	1.403	1.202	4.486	0
-new	gencode.v50.transcripts.dat	cstat -C	1	2	15.06	2.062	3.449	164	0.756	0.579	1.856	0
-old	gencode.v50.transcripts.dat	cstat -C	1	2	15.13	27.380	12.447	2867	0.946	1.626	3.383	0
-new	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	2	15.65	4.139	4.963	204	1.171	1.237	3.991	0
-old	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	2	16.00	4.269	5.862	204	1.129	1.422	4.134	0
-new	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	2	15.84	2.620	4.276	204	0.770	0.627	2.526	0
-old	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	2	15.84	2.279	4.166	203	0.496	0.995	2.185	0
-new	gencode.v50.transcripts.dat	control:filter	0	2	14.65	1.917	3.925	205	0.463	0.385	1.842	0
-old	gencode.v50.transcripts.dat	control:filter	0	2	14.65	1.913	3.920	206	0.461	0.382	1.839	0
-new	gencode.v50.transcripts.dat	control:filter	1	2	13.56	1.847	3.847	205	0.463	0.315	1.778	0
-old	gencode.v50.transcripts.dat	control:filter	1	2	13.56	1.903	3.932	205	0.480	0.331	1.828	0
-new	gencode.v50.transcripts.dat	control:filter -l 1000	0	2	12.71	1.827	3.838	204	0.494	0.338	1.741	0
-old	gencode.v50.transcripts.dat	control:filter -l 1000	0	2	12.71	1.897	3.908	204	0.510	0.358	1.811	0
-new	gencode.v50.transcripts.dat	control:filter -l 1000	1	2	12.71	1.771	3.729	203	0.496	0.282	1.701	0
-old	gencode.v50.transcripts.dat	control:filter -l 1000	1	2	12.49	1.802	3.786	203	0.500	0.289	1.719	0
-new	at.dat	stat	0	2	12.49	0.105	0.142	76	0.033	0.003	0.048	0
-old	at.dat	stat	0	2	12.49	0.139	0.180	84	0.028	0.005	0.052	0
-new	at.dat	stat	1	2	12.49	0.091	0.133	77	0.033	0.001	0.044	0
-old	at.dat	stat	1	2	12.49	0.361	0.169	83	0.029	0.007	0.051	0
-new	at.dat	stat -g	0	2	12.49	0.094	0.137	76	0.033	0.002	0.045	0
-old	at.dat	stat -g	0	2	11.57	0.179	0.180	84	0.028	0.004	0.051	0
-new	at.dat	stat -g	1	2	11.57	0.094	0.136	76	0.032	0.000	0.043	0
-old	at.dat	stat -g	1	2	11.57	0.098	0.162	83	0.029	0.006	0.049	0
-new	at.dat	cstat -p	0	2	11.57	0.103	0.255	124	0.031	0.011	0.063	0
-old	at.dat	cstat -p	0	2	11.57	0.100	0.253	124	0.030	0.012	0.057	0
-new	at.dat	cstat -p	1	2	11.57	0.122	0.183	124	0.028	0.036	0.082	0
-old	at.dat	cstat -p	1	2	11.57	0.132	0.185	125	0.029	0.039	0.081	0
-new	at.dat	cstat -s	0	2	11.57	0.113	0.255	124	0.029	0.012	0.061	0
-old	at.dat	cstat -s	0	2	11.57	0.428	0.640	330	0.030	0.013	0.145	0
-new	at.dat	cstat -s	1	2	11.57	0.132	0.197	125	0.030	0.035	0.083	0
-old	at.dat	cstat -s	1	2	11.57	0.449	0.567	282	0.032	0.038	0.169	0
-new	at.dat	cstat -C	0	2	11.57	0.117	0.259	125	0.031	0.012	0.063	0
-old	at.dat	cstat -C	0	2	11.57	0.467	0.649	328	0.029	0.013	0.142	0
-new	at.dat	cstat -C	1	2	11.57	0.163	0.203	125	0.030	0.038	0.087	0
-old	at.dat	cstat -C	1	2	11.57	0.445	0.572	282	0.030	0.041	0.166	0
-new	at.dat	filter -c GC_>_.45	0	2	10.73	0.092	0.138	76	0.037	0.003	0.045	0
-old	at.dat	filter -c GC_>_.45	0	2	10.73	0.097	0.159	76	0.038	0.004	0.048	0
-new	at.dat	filter -c GC_>_.45	1	2	10.73	0.096	0.152	76	0.038	0.004	0.049	0
-old	at.dat	filter -c GC_>_.45	1	2	10.73	0.093	0.137	76	0.034	0.007	0.047	0
-new	at.dat	control:filter	0	2	10.73	0.181	0.261	165	0.030	0.016	0.115	0
-old	at.dat	control:filter	0	2	10.73	0.181	0.243	166	0.027	0.014	0.108	0
-new	at.dat	control:filter	1	2	10.73	0.178	0.240	165	0.030	0.013	0.108	0
-old	at.dat	control:filter	1	2	10.73	0.186	0.244	165	0.030	0.012	0.109	0
-new	at.dat	control:filter -l 1000	0	2	10.73	0.097	0.144	78	0.032	0.005	0.047	0
-old	at.dat	control:filter -l 1000	0	2	10.73	0.096	0.143	78	0.032	0.003	0.045	0
-new	at.dat	control:filter -l 1000	1	2	10.73	0.101	0.138	78	0.031	0.002	0.043	0
-old	at.dat	control:filter -l 1000	1	2	10.73	0.095	0.141	78	0.033	0.002	0.045	0
-old	gencode.v50.transcripts.dat	stat	0	3	10.73	1.230	3.166	354	0.533	0.118	0.822	0
-new	gencode.v50.transcripts.dat	stat	0	3	9.95	0.809	2.340	154	0.525	0.078	0.706	0
-old	gencode.v50.transcripts.dat	stat	1	3	9.95	1.243	3.004	349	0.540	0.090	0.814	0
-new	gencode.v50.transcripts.dat	stat	1	3	9.95	0.746	2.290	154	0.533	0.010	0.640	0
-old	gencode.v50.transcripts.dat	stat -g	0	3	9.95	1.199	3.164	348	0.538	0.113	0.823	0
-new	gencode.v50.transcripts.dat	stat -g	0	3	9.23	0.878	2.486	144	0.557	0.084	0.760	0
-old	gencode.v50.transcripts.dat	stat -g	1	3	9.23	1.177	2.988	344	0.542	0.089	0.812	0
-new	gencode.v50.transcripts.dat	stat -g	1	3	9.23	0.700	2.246	143	0.527	0.010	0.633	0
-old	gencode.v50.transcripts.dat	cstat -p	0	3	9.23	1.124	4.665	248	0.538	0.289	1.051	0
-new	gencode.v50.transcripts.dat	cstat -p	0	3	9.23	1.177	4.204	254	0.524	0.269	1.109	0
-old	gencode.v50.transcripts.dat	cstat -p	1	3	8.57	1.760	3.345	161	0.509	0.981	1.703	0
-new	gencode.v50.transcripts.dat	cstat -p	1	3	8.57	1.223	2.795	160	0.520	0.343	1.170	0
-old	gencode.v50.transcripts.dat	cstat -s	0	3	8.57	19.433	11.219	2899	0.637	0.345	1.690	0
-new	gencode.v50.transcripts.dat	cstat -s	0	3	7.92	1.620	4.909	184	0.696	0.285	1.470	0
-old	gencode.v50.transcripts.dat	cstat -s	1	3	8.00	26.196	11.780	2867	0.904	1.352	3.107	0
-new	gencode.v50.transcripts.dat	cstat -s	1	3	7.55	1.904	3.581	164	0.735	0.477	1.707	0
-old	gencode.v50.transcripts.dat	cstat -C	0	3	7.55	27.102	11.450	2896	0.643	0.345	2.621	0
-new	gencode.v50.transcripts.dat	cstat -C	0	3	7.22	1.689	4.764	184	0.685	0.323	1.496	0
-old	gencode.v50.transcripts.dat	cstat -C	1	3	7.22	23.847	10.743	2867	0.693	1.164	3.846	0
-new	gencode.v50.transcripts.dat	cstat -C	1	3	7.24	1.963	3.536	164	0.779	0.492	1.757	0
-old	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	3	7.24	2.397	5.938	204	0.717	0.596	2.310	0
-new	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	3	7.22	2.344	5.049	204	0.721	0.512	2.238	0
-old	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	3	7.22	3.028	5.165	203	0.697	1.256	2.952	0
-new	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	3	6.88	2.022	3.974	203	0.629	0.453	1.927	0
-old	gencode.v50.transcripts.dat	control:filter	0	3	6.57	2.033	4.069	205	0.511	0.399	1.954	0
-new	gencode.v50.transcripts.dat	control:filter	0	3	6.57	2.067	4.109	205	0.525	0.404	1.989	0
-old	gencode.v50.transcripts.dat	control:filter	1	3	6.57	1.984	3.961	205	0.513	0.345	1.904	0
-new	gencode.v50.transcripts.dat	control:filter	1	3	6.85	1.968	3.968	205	0.501	0.337	1.889	0
-old	gencode.v50.transcripts.dat	control:filter -l 1000	0	3	6.85	1.932	3.904	204	0.535	0.361	1.856	0
-new	gencode.v50.transcripts.dat	control:filter -l 1000	0	3	6.62	1.884	3.853	204	0.505	0.358	1.801	0
-old	gencode.v50.transcripts.dat	control:filter -l 1000	1	3	6.62	1.796	3.709	203	0.510	0.285	1.722	0
-new	gencode.v50.transcripts.dat	control:filter -l 1000	1	3	6.62	1.801	3.723	203	0.513	0.287	1.722	0
-old	at.dat	stat	0	3	6.33	0.179	0.207	83	0.051	0.005	0.077	0
-new	at.dat	stat	0	3	6.33	0.098	0.148	76	0.036	0.003	0.049	0
-old	at.dat	stat	1	3	6.33	0.156	0.174	83	0.030	0.007	0.051	0
-new	at.dat	stat	1	3	6.33	0.099	0.148	76	0.039	0.001	0.052	0
-old	at.dat	stat -g	0	3	6.33	0.164	0.192	84	0.031	0.005	0.056	0
-new	at.dat	stat -g	0	3	6.33	0.097	0.148	76	0.035	0.002	0.048	0
-old	at.dat	stat -g	1	3	6.33	0.162	0.186	83	0.032	0.007	0.056	0
-new	at.dat	stat -g	1	3	6.33	0.101	0.141	76	0.036	0.001	0.048	0
-old	at.dat	cstat -p	0	3	6.33	0.106	0.249	125	0.031	0.012	0.059	0
-new	at.dat	cstat -p	0	3	6.33	0.113	0.246	125	0.030	0.012	0.063	0
-old	at.dat	cstat -p	1	3	6.33	0.141	0.200	125	0.032	0.046	0.092	0
-new	at.dat	cstat -p	1	3	6.33	0.140	0.208	124	0.035	0.042	0.096	0
-old	at.dat	cstat -s	0	3	6.33	1.222	0.642	327	0.031	0.012	0.148	0
-new	at.dat	cstat -s	0	3	5.98	0.119	0.248	125	0.030	0.012	0.064	0
-old	at.dat	cstat -s	1	3	5.98	1.106	0.546	282	0.031	0.041	0.166	0
-new	at.dat	cstat -s	1	3	5.98	0.140	0.193	125	0.031	0.036	0.086	0
-old	at.dat	cstat -C	0	3	5.98	1.196	0.634	329	0.031	0.015	0.144	0
-new	at.dat	cstat -C	0	3	5.98	0.112	0.254	124	0.032	0.012	0.065	0
-old	at.dat	cstat -C	1	3	5.98	1.444	0.542	282	0.031	0.040	0.167	0
-new	at.dat	cstat -C	1	3	5.74	0.147	0.198	125	0.031	0.036	0.087	0
-old	at.dat	filter -c GC_>_.45	0	3	5.74	0.093	0.153	76	0.039	0.004	0.048	0
-new	at.dat	filter -c GC_>_.45	0	3	5.74	0.098	0.147	76	0.039	0.003	0.048	0
-old	at.dat	filter -c GC_>_.45	1	3	5.74	0.100	0.152	76	0.038	0.008	0.051	0
-new	at.dat	filter -c GC_>_.45	1	3	5.74	0.096	0.142	76	0.039	0.003	0.048	0
-old	at.dat	control:filter	0	3	5.74	0.175	0.242	165	0.029	0.019	0.112	0
-new	at.dat	control:filter	0	3	5.74	0.180	0.243	165	0.030	0.015	0.109	0
-old	at.dat	control:filter	1	3	5.74	0.183	0.252	165	0.030	0.014	0.112	0
-new	at.dat	control:filter	1	3	5.74	0.182	0.241	165	0.031	0.012	0.110	0
-old	at.dat	control:filter -l 1000	0	3	5.74	0.093	0.144	78	0.033	0.004	0.046	0
-new	at.dat	control:filter -l 1000	0	3	5.74	0.100	0.157	78	0.038	0.004	0.052	0
-old	at.dat	control:filter -l 1000	1	3	5.74	0.100	0.155	78	0.036	0.003	0.051	0
-new	at.dat	control:filter -l 1000	1	3	5.74	0.095	0.141	78	0.031	0.002	0.045	0
-new	gencode.v50.transcripts.dat	stat	0	4	5.52	0.889	2.461	155	0.560	0.077	0.751	0
-old	gencode.v50.transcripts.dat	stat	0	4	5.52	1.950	3.279	353	0.573	0.122	0.905	0
-new	gencode.v50.transcripts.dat	stat	1	4	5.52	0.813	2.259	153	0.563	0.009	0.675	0
-old	gencode.v50.transcripts.dat	stat	1	4	5.52	2.464	2.962	350	0.537	0.087	0.801	0
-new	gencode.v50.transcripts.dat	stat -g	0	4	5.88	0.862	2.431	144	0.554	0.074	0.736	0
-old	gencode.v50.transcripts.dat	stat -g	0	4	5.88	1.948	3.236	349	0.572	0.114	0.876	0
-new	gencode.v50.transcripts.dat	stat -g	1	4	5.57	0.807	2.309	144	0.559	0.009	0.672	0
-old	gencode.v50.transcripts.dat	stat -g	1	4	5.57	2.195	2.991	345	0.540	0.089	0.819	0
-new	gencode.v50.transcripts.dat	cstat -p	0	4	5.57	1.246	4.208	263	0.564	0.269	1.166	0
-old	gencode.v50.transcripts.dat	cstat -p	0	4	5.60	1.194	4.667	239	0.561	0.328	1.126	0
-new	gencode.v50.transcripts.dat	cstat -p	1	4	5.60	1.278	2.850	161	0.541	0.361	1.224	0
-old	gencode.v50.transcripts.dat	cstat -p	1	4	5.60	1.893	3.453	160	0.546	1.060	1.836	0
-new	gencode.v50.transcripts.dat	cstat -s	0	4	5.32	1.307	4.170	188	0.547	0.266	1.156	0
-old	gencode.v50.transcripts.dat	cstat -s	0	4	5.32	17.912	10.305	2901	0.605	0.316	1.587	0
-new	gencode.v50.transcripts.dat	cstat -s	1	4	4.94	1.350	2.902	168	0.535	0.351	1.204	0
-old	gencode.v50.transcripts.dat	cstat -s	1	4	4.79	21.148	10.055	2867	0.597	1.053	2.186	0
-new	gencode.v50.transcripts.dat	cstat -C	0	4	5.61	2.443	4.138	204	0.933	0.592	2.222	0
-old	gencode.v50.transcripts.dat	cstat -C	0	4	6.60	23.881	11.270	2926	1.292	1.194	3.968	0
-new	gencode.v50.transcripts.dat	cstat -C	1	4	6.74	1.400	2.938	164	0.557	0.368	1.260	0
-old	gencode.v50.transcripts.dat	cstat -C	1	4	6.60	24.701	10.077	2867	0.574	1.049	2.254	0
-new	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	4	8.97	2.405	4.604	204	0.699	0.479	2.129	0
-old	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	4	8.97	2.131	5.179	204	0.592	0.485	1.919	0
-new	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	4	9.06	2.355	4.122	204	0.738	0.537	2.274	0
-old	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	4	9.06	3.116	4.991	203	0.674	1.402	3.027	0
-new	gencode.v50.transcripts.dat	control:filter	0	4	8.89	2.882	4.983	206	0.752	0.586	2.789	0
-old	gencode.v50.transcripts.dat	control:filter	0	4	8.89	2.403	4.511	206	0.599	0.486	2.310	0
-new	gencode.v50.transcripts.dat	control:filter	1	4	8.82	2.148	4.170	205	0.557	0.368	2.047	0
-old	gencode.v50.transcripts.dat	control:filter	1	4	8.82	2.542	4.626	205	0.681	0.456	2.452	0
-new	gencode.v50.transcripts.dat	control:filter -l 1000	0	4	8.75	2.133	4.210	204	0.607	0.401	2.056	0
-old	gencode.v50.transcripts.dat	control:filter -l 1000	0	4	8.75	2.076	4.094	203	0.570	0.394	1.983	0
-new	gencode.v50.transcripts.dat	control:filter -l 1000	1	4	8.37	2.160	4.133	203	0.628	0.339	2.068	0
-old	gencode.v50.transcripts.dat	control:filter -l 1000	1	4	8.37	2.433	3.943	203	0.571	0.319	1.901	0
-new	at.dat	stat	0	4	8.10	0.485	0.155	76	0.034	0.002	0.050	0
-old	at.dat	stat	0	4	8.10	0.507	0.222	83	0.035	0.005	0.061	0
-new	at.dat	stat	1	4	8.10	0.183	0.155	76	0.037	0.001	0.050	0
-old	at.dat	stat	1	4	8.10	0.179	0.216	83	0.035	0.008	0.065	0
-new	at.dat	stat -g	0	4	8.10	0.104	0.161	76	0.040	0.002	0.054	0
-old	at.dat	stat -g	0	4	8.10	0.193	0.241	84	0.042	0.006	0.071	0
-new	at.dat	stat -g	1	4	8.33	0.197	0.275	77	0.087	0.001	0.111	0
-old	at.dat	stat -g	1	4	8.33	0.184	0.229	83	0.043	0.008	0.074	0
-new	at.dat	cstat -p	0	4	8.33	0.197	0.339	134	0.055	0.024	0.115	0
-old	at.dat	cstat -p	0	4	8.33	0.139	0.289	130	0.046	0.020	0.086	0
-new	at.dat	cstat -p	1	4	8.33	0.172	0.248	124	0.042	0.051	0.115	0
-old	at.dat	cstat -p	1	4	8.33	0.180	0.251	125	0.048	0.053	0.117	0
-new	at.dat	cstat -s	0	4	8.33	0.172	0.320	127	0.047	0.019	0.100	0
-old	at.dat	cstat -s	0	4	8.33	2.436	0.685	339	0.050	0.020	0.200	0
-new	at.dat	cstat -s	1	4	8.31	0.989	0.233	125	0.036	0.042	0.104	0
-old	at.dat	cstat -s	1	4	8.31	1.533	0.720	282	0.048	0.058	0.236	0
-new	at.dat	cstat -C	0	4	8.31	0.156	0.304	129	0.044	0.018	0.089	0
-old	at.dat	cstat -C	0	4	8.31	1.309	0.733	339	0.048	0.019	0.189	0
-new	at.dat	cstat -C	1	4	8.36	0.158	0.225	125	0.035	0.042	0.100	0
-old	at.dat	cstat -C	1	4	8.36	2.814	0.626	281	0.033	0.047	0.194	0
-new	at.dat	filter -c GC_>_.45	0	4	8.36	0.290	0.144	76	0.038	0.004	0.047	0
-old	at.dat	filter -c GC_>_.45	0	4	8.36	0.422	0.161	76	0.041	0.004	0.050	0
-new	at.dat	filter -c GC_>_.45	1	4	8.36	0.181	0.146	76	0.042	0.003	0.051	0
-old	at.dat	filter -c GC_>_.45	1	4	8.09	0.679	0.153	76	0.035	0.008	0.051	0
-new	at.dat	control:filter	0	4	8.09	0.233	0.245	165	0.028	0.014	0.114	0
-old	at.dat	control:filter	0	4	8.09	0.355	0.272	165	0.032	0.016	0.120	0
-new	at.dat	control:filter	1	4	8.09	0.175	0.245	165	0.029	0.012	0.110	0
-old	at.dat	control:filter	1	4	8.09	0.191	0.248	165	0.031	0.013	0.113	0
-new	at.dat	control:filter -l 1000	0	4	8.09	0.099	0.149	78	0.033	0.003	0.047	0
-old	at.dat	control:filter -l 1000	0	4	8.09	0.100	0.151	78	0.036	0.004	0.051	0
-new	at.dat	control:filter -l 1000	1	4	8.09	0.094	0.148	78	0.036	0.002	0.048	0
-old	at.dat	control:filter -l 1000	1	4	8.09	0.096	0.145	78	0.033	0.002	0.047	0
-old	gencode.v50.transcripts.dat	stat	0	5	8.09	2.092	3.329	353	0.567	0.113	0.863	0
-new	gencode.v50.transcripts.dat	stat	0	5	7.77	0.869	2.448	149	0.555	0.076	0.734	0
-old	gencode.v50.transcripts.dat	stat	1	5	7.77	3.327	3.041	349	0.561	0.085	0.828	0
-new	gencode.v50.transcripts.dat	stat	1	5	7.38	0.823	2.290	154	0.563	0.009	0.674	0
-old	gencode.v50.transcripts.dat	stat -g	0	5	7.38	1.981	3.281	347	0.568	0.119	0.874	0
-new	gencode.v50.transcripts.dat	stat -g	0	5	7.38	0.886	2.441	144	0.565	0.085	0.764	0
-old	gencode.v50.transcripts.dat	stat -g	1	5	7.38	4.261	3.278	345	0.589	0.099	0.901	0
-new	gencode.v50.transcripts.dat	stat -g	1	5	7.03	1.151	2.502	144	0.796	0.014	1.003	0
-old	gencode.v50.transcripts.dat	cstat -p	0	5	7.43	1.875	4.836	276	0.770	0.631	1.778	0
-new	gencode.v50.transcripts.dat	cstat -p	0	5	7.43	1.784	4.207	282	0.736	0.413	1.661	0
-old	gencode.v50.transcripts.dat	cstat -p	1	5	7.43	2.356	3.861	161	0.675	1.276	2.271	0
-new	gencode.v50.transcripts.dat	cstat -p	1	5	7.24	1.494	3.001	161	0.626	0.409	1.427	0
-old	gencode.v50.transcripts.dat	cstat -s	0	5	7.24	32.931	10.823	2909	0.698	0.420	7.253	0
-new	gencode.v50.transcripts.dat	cstat -s	0	5	7.55	1.672	4.396	211	0.724	0.326	1.499	0
-old	gencode.v50.transcripts.dat	cstat -s	1	5	7.55	28.393	9.461	2867	0.621	1.125	7.008	0
-new	gencode.v50.transcripts.dat	cstat -s	1	5	7.01	1.545	3.047	164	0.605	0.393	1.359	0
-old	gencode.v50.transcripts.dat	cstat -C	0	5	7.01	26.619	11.562	2896	0.661	0.377	2.059	0
-new	gencode.v50.transcripts.dat	cstat -C	0	5	8.96	1.832	4.130	207	0.734	0.377	1.611	0
-old	gencode.v50.transcripts.dat	cstat -C	1	5	8.96	26.026	10.460	2867	0.764	1.429	4.377	0
-new	gencode.v50.transcripts.dat	cstat -C	1	5	9.00	1.585	3.037	164	0.612	0.403	1.380	0
-old	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	5	9.00	1.936	5.104	204	0.585	0.504	1.863	0
-new	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	5	9.00	1.815	4.180	204	0.585	0.376	1.735	0
-old	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	5	8.76	2.647	4.524	204	0.564	1.240	2.571	0
-new	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	5	8.76	1.820	3.663	203	0.563	0.400	1.735	0
-old	gencode.v50.transcripts.dat	control:filter	0	5	8.38	2.159	4.242	205	0.545	0.436	2.084	0
-new	gencode.v50.transcripts.dat	control:filter	0	5	8.38	2.544	4.609	206	0.643	0.507	2.399	0
-old	gencode.v50.transcripts.dat	control:filter	1	5	8.51	2.116	4.143	205	0.560	0.367	2.041	0
-new	gencode.v50.transcripts.dat	control:filter	1	5	8.51	2.067	4.120	205	0.549	0.352	1.994	0
-old	gencode.v50.transcripts.dat	control:filter -l 1000	0	5	8.79	2.058	4.049	204	0.585	0.383	1.961	0
-new	gencode.v50.transcripts.dat	control:filter -l 1000	0	5	8.79	2.067	4.058	204	0.578	0.393	1.987	0
-old	gencode.v50.transcripts.dat	control:filter -l 1000	1	5	8.79	1.999	3.940	203	0.588	0.321	1.913	0
-new	gencode.v50.transcripts.dat	control:filter -l 1000	1	5	8.41	2.012	3.924	203	0.572	0.319	1.895	0
-old	at.dat	stat	0	5	8.41	0.198	0.236	84	0.054	0.007	0.086	0
-new	at.dat	stat	0	5	8.41	0.128	0.161	76	0.040	0.003	0.055	0
-old	at.dat	stat	1	5	8.41	0.207	0.214	83	0.039	0.009	0.067	0
-new	at.dat	stat	1	5	8.45	0.105	0.168	76	0.044	0.001	0.055	0
-old	at.dat	stat -g	0	5	8.45	0.187	0.223	84	0.045	0.006	0.077	0
-new	at.dat	stat -g	0	5	8.45	0.125	0.177	76	0.049	0.005	0.068	0
-old	at.dat	stat -g	1	5	8.45	0.192	0.213	83	0.042	0.009	0.072	0
-new	at.dat	stat -g	1	5	8.45	0.106	0.161	76	0.041	0.001	0.056	0
-old	at.dat	cstat -p	0	5	8.45	0.141	0.284	127	0.039	0.015	0.072	0
-new	at.dat	cstat -p	0	5	8.45	0.135	0.277	133	0.039	0.018	0.082	0
-old	at.dat	cstat -p	1	5	8.45	0.153	0.229	124	0.036	0.052	0.103	0
-new	at.dat	cstat -p	1	5	8.45	0.181	0.230	125	0.040	0.045	0.105	0
-old	at.dat	cstat -s	0	5	8.45	1.311	0.731	332	0.045	0.021	0.204	0
-new	at.dat	cstat -s	0	5	8.45	0.140	0.276	128	0.042	0.018	0.086	0
-old	at.dat	cstat -s	1	5	8.45	1.776	0.619	282	0.041	0.047	0.203	0
-new	at.dat	cstat -s	1	5	8.34	0.173	0.242	125	0.039	0.050	0.112	0
-old	at.dat	cstat -C	0	5	8.34	1.294	0.723	331	0.037	0.016	0.175	0
-new	at.dat	cstat -C	0	5	8.34	0.138	0.284	125	0.040	0.015	0.082	0
-old	at.dat	cstat -C	1	5	8.34	1.136	0.644	282	0.044	0.053	0.213	0
-new	at.dat	cstat -C	1	5	8.07	0.170	0.236	125	0.041	0.048	0.110	0
-old	at.dat	filter -c GC_>_.45	0	5	8.07	0.113	0.184	76	0.046	0.007	0.062	0
-new	at.dat	filter -c GC_>_.45	0	5	8.07	0.125	0.190	76	0.058	0.005	0.071	0
-old	at.dat	filter -c GC_>_.45	1	5	8.07	0.687	0.156	76	0.037	0.008	0.051	0
-new	at.dat	filter -c GC_>_.45	1	5	8.07	0.109	0.162	76	0.048	0.005	0.060	0
-old	at.dat	control:filter	0	5	8.07	0.263	0.341	165	0.045	0.022	0.166	0
-new	at.dat	control:filter	0	5	8.07	0.242	0.328	165	0.040	0.018	0.156	0
-old	at.dat	control:filter	1	5	8.07	0.217	0.304	165	0.037	0.015	0.136	0
-new	at.dat	control:filter	1	5	8.07	0.229	0.292	166	0.041	0.017	0.142	0
-old	at.dat	control:filter -l 1000	0	5	8.07	0.116	0.174	78	0.039	0.005	0.059	0
-new	at.dat	control:filter -l 1000	0	5	8.07	0.116	0.171	78	0.041	0.005	0.058	0
-old	at.dat	control:filter -l 1000	1	5	8.07	0.101	0.153	78	0.036	0.002	0.052	0
-new	at.dat	control:filter -l 1000	1	5	8.07	0.104	0.158	78	0.039	0.003	0.053	0
+old	gencode.v50.transcripts.dat	stat	0	1	0.88	0.795	1.675	158	0.567	0.014	0.699	0
+new	gencode.v50.transcripts.dat	stat	0	1	0.88	0.758	1.589	158	0.538	0.012	0.658	0
+old	gencode.v50.transcripts.dat	stat	1	1	0.88	0.737	1.551	158	0.531	0.006	0.645	0
+new	gencode.v50.transcripts.dat	stat	1	1	1.05	0.827	1.713	158	0.605	0.007	0.739	0
+old	gencode.v50.transcripts.dat	stat -g	0	1	1.05	0.746	1.590	148	0.549	0.012	0.678	0
+new	gencode.v50.transcripts.dat	stat -g	0	1	1.05	0.747	1.596	148	0.551	0.012	0.684	0
+old	gencode.v50.transcripts.dat	stat -g	1	1	1.05	0.720	1.557	147	0.536	0.006	0.658	0
+new	gencode.v50.transcripts.dat	stat -g	1	1	1.05	0.732	1.570	147	0.548	0.006	0.667	0
+old	gencode.v50.transcripts.dat	cstat -p	0	1	1.05	0.823	2.285	142	0.563	0.099	0.760	0
+new	gencode.v50.transcripts.dat	cstat -p	0	1	1.12	0.996	2.517	141	0.663	0.133	0.932	0
+old	gencode.v50.transcripts.dat	cstat -p	1	1	1.12	0.919	1.835	141	0.555	0.206	0.861	0
+new	gencode.v50.transcripts.dat	cstat -p	1	1	1.12	0.868	1.755	141	0.532	0.184	0.810	0
+old	gencode.v50.transcripts.dat	cstat -s	0	1	1.12	0.855	2.329	153	0.559	0.103	0.760	0
+new	gencode.v50.transcripts.dat	cstat -s	0	1	1.19	0.840	2.271	153	0.554	0.100	0.748	0
+old	gencode.v50.transcripts.dat	cstat -s	1	1	1.19	0.858	1.715	153	0.492	0.186	0.768	0
+new	gencode.v50.transcripts.dat	cstat -s	1	1	1.19	0.862	1.722	153	0.494	0.185	0.766	0
+old	gencode.v50.transcripts.dat	cstat -C	0	1	1.19	0.826	2.274	153	0.533	0.101	0.727	0
+new	gencode.v50.transcripts.dat	cstat -C	0	1	1.19	0.814	2.280	153	0.533	0.100	0.722	0
+old	gencode.v50.transcripts.dat	cstat -C	1	1	1.26	0.872	1.738	153	0.497	0.195	0.775	0
+new	gencode.v50.transcripts.dat	cstat -C	1	1	1.26	0.861	1.723	153	0.493	0.184	0.765	0
+old	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	1	1.26	1.049	2.551	189	0.473	0.094	0.972	0
+new	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	1	1.26	1.259	2.775	189	0.504	0.094	1.186	0
+old	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	1	1.40	1.143	2.021	189	0.484	0.191	1.069	0
+new	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	1	1.40	1.302	2.184	189	0.493	0.179	1.227	0
+old	gencode.v50.transcripts.dat	control:filter	0	1	1.40	1.145	2.057	189	0.467	0.011	1.072	0
+new	gencode.v50.transcripts.dat	control:filter	0	1	1.40	1.447	2.354	190	0.489	0.008	1.377	0
+old	gencode.v50.transcripts.dat	control:filter	1	1	1.37	1.151	2.037	189	0.468	0.005	1.075	0
+new	gencode.v50.transcripts.dat	control:filter	1	1	1.37	1.455	2.366	190	0.480	0.005	1.379	0
+old	gencode.v50.transcripts.dat	control:filter -l 1000	0	1	1.37	1.102	2.007	189	0.471	0.016	1.028	0
+new	gencode.v50.transcripts.dat	control:filter -l 1000	0	1	1.58	1.444	2.345	188	0.510	0.016	1.374	0
+old	gencode.v50.transcripts.dat	control:filter -l 1000	1	1	1.58	1.108	2.009	189	0.476	0.007	1.035	0
+new	gencode.v50.transcripts.dat	control:filter -l 1000	1	1	1.58	1.364	2.275	188	0.475	0.007	1.292	0
+new	gencode.v50.transcripts.dat	stat	0	2	1.45	0.786	1.635	158	0.554	0.013	0.688	0
+old	gencode.v50.transcripts.dat	stat	0	2	1.45	0.766	1.618	158	0.544	0.012	0.671	0
+new	gencode.v50.transcripts.dat	stat	1	2	1.45	0.760	1.592	158	0.544	0.006	0.660	0
+old	gencode.v50.transcripts.dat	stat	1	2	1.45	0.740	1.563	158	0.529	0.006	0.642	0
+new	gencode.v50.transcripts.dat	stat -g	0	2	1.45	0.714	1.548	148	0.530	0.011	0.650	0
+old	gencode.v50.transcripts.dat	stat -g	0	2	1.45	0.725	1.570	148	0.534	0.013	0.662	0
+new	gencode.v50.transcripts.dat	stat -g	1	2	1.50	0.740	1.564	147	0.552	0.006	0.674	0
+old	gencode.v50.transcripts.dat	stat -g	1	2	1.50	0.758	1.596	148	0.562	0.006	0.693	0
+new	gencode.v50.transcripts.dat	cstat -p	0	2	1.50	0.757	2.175	142	0.518	0.094	0.697	0
+old	gencode.v50.transcripts.dat	cstat -p	0	2	1.50	0.756	2.185	142	0.512	0.095	0.695	0
+new	gencode.v50.transcripts.dat	cstat -p	1	2	1.50	0.807	1.653	141	0.493	0.180	0.752	0
+old	gencode.v50.transcripts.dat	cstat -p	1	2	1.50	0.805	1.648	141	0.482	0.183	0.743	0
+new	gencode.v50.transcripts.dat	cstat -s	0	2	1.70	0.812	2.214	153	0.530	0.098	0.718	0
+old	gencode.v50.transcripts.dat	cstat -s	0	2	1.70	0.780	2.176	153	0.507	0.096	0.686	0
+new	gencode.v50.transcripts.dat	cstat -s	1	2	1.70	0.860	1.714	153	0.497	0.184	0.767	0
+old	gencode.v50.transcripts.dat	cstat -s	1	2	1.70	0.878	1.736	153	0.504	0.187	0.783	0
+new	gencode.v50.transcripts.dat	cstat -C	0	2	1.70	0.806	2.202	153	0.517	0.101	0.705	0
+old	gencode.v50.transcripts.dat	cstat -C	0	2	1.64	0.785	2.213	153	0.505	0.099	0.690	0
+new	gencode.v50.transcripts.dat	cstat -C	1	2	1.64	0.853	1.703	153	0.490	0.184	0.759	0
+old	gencode.v50.transcripts.dat	cstat -C	1	2	1.64	0.846	1.696	153	0.484	0.180	0.751	0
+new	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	2	1.64	1.242	2.743	189	0.504	0.093	1.170	0
+old	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	2	1.59	1.062	2.602	188	0.487	0.096	0.992	0
+new	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	2	1.59	1.394	2.262	188	0.514	0.188	1.293	0
+old	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	2	1.59	1.155	2.032	189	0.488	0.185	1.083	0
+new	gencode.v50.transcripts.dat	control:filter	0	2	1.59	1.462	2.371	189	0.477	0.009	1.385	0
+old	gencode.v50.transcripts.dat	control:filter	0	2	1.62	1.158	2.086	189	0.472	0.008	1.084	0
+new	gencode.v50.transcripts.dat	control:filter	1	2	1.62	1.462	2.376	190	0.479	0.005	1.387	0
+old	gencode.v50.transcripts.dat	control:filter	1	2	1.62	1.126	2.025	189	0.460	0.005	1.053	0
+new	gencode.v50.transcripts.dat	control:filter -l 1000	0	2	1.57	1.380	2.307	188	0.479	0.013	1.307	0
+old	gencode.v50.transcripts.dat	control:filter -l 1000	0	2	1.57	1.134	2.055	188	0.480	0.014	1.058	0
+new	gencode.v50.transcripts.dat	control:filter -l 1000	1	2	1.57	1.389	2.285	189	0.489	0.007	1.317	0
+old	gencode.v50.transcripts.dat	control:filter -l 1000	1	2	1.57	1.144	2.009	188	0.478	0.007	1.041	0
+old	gencode.v50.transcripts.dat	stat	0	3	1.69	0.764	1.595	158	0.541	0.012	0.663	0
+new	gencode.v50.transcripts.dat	stat	0	3	1.69	0.759	1.587	158	0.533	0.011	0.657	0
+old	gencode.v50.transcripts.dat	stat	1	3	1.69	0.748	1.574	158	0.534	0.006	0.646	0
+new	gencode.v50.transcripts.dat	stat	1	3	1.69	0.794	1.623	158	0.568	0.006	0.689	0
+old	gencode.v50.transcripts.dat	stat -g	0	3	1.69	0.724	1.568	148	0.535	0.012	0.657	0
+new	gencode.v50.transcripts.dat	stat -g	0	3	1.71	0.720	1.557	148	0.535	0.012	0.656	0
+old	gencode.v50.transcripts.dat	stat -g	1	3	1.71	0.716	1.551	147	0.535	0.006	0.651	0
+new	gencode.v50.transcripts.dat	stat -g	1	3	1.71	0.717	1.553	148	0.535	0.006	0.648	0
+old	gencode.v50.transcripts.dat	cstat -p	0	3	1.71	0.760	2.165	142	0.518	0.094	0.698	0
+new	gencode.v50.transcripts.dat	cstat -p	0	3	1.71	0.757	2.163	142	0.520	0.093	0.699	0
+old	gencode.v50.transcripts.dat	cstat -p	1	3	1.71	0.809	1.657	141	0.487	0.181	0.751	0
+new	gencode.v50.transcripts.dat	cstat -p	1	3	1.74	0.805	1.655	141	0.487	0.186	0.751	0
+old	gencode.v50.transcripts.dat	cstat -s	0	3	1.74	0.779	2.176	153	0.503	0.099	0.683	0
+new	gencode.v50.transcripts.dat	cstat -s	0	3	1.74	0.815	2.224	153	0.531	0.099	0.717	0
+old	gencode.v50.transcripts.dat	cstat -s	1	3	1.74	0.867	1.720	153	0.497	0.182	0.769	0
+new	gencode.v50.transcripts.dat	cstat -s	1	3	1.74	0.871	1.721	153	0.497	0.188	0.774	0
+old	gencode.v50.transcripts.dat	cstat -C	0	3	1.68	0.798	2.195	153	0.519	0.096	0.700	0
+new	gencode.v50.transcripts.dat	cstat -C	0	3	1.68	0.830	2.212	153	0.522	0.097	0.704	0
+old	gencode.v50.transcripts.dat	cstat -C	1	3	1.68	0.857	1.705	153	0.489	0.185	0.760	0
+new	gencode.v50.transcripts.dat	cstat -C	1	3	1.68	0.864	1.705	153	0.498	0.188	0.765	0
+old	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	3	1.68	1.052	2.542	189	0.487	0.096	0.979	0
+new	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	3	1.70	1.242	2.737	189	0.499	0.094	1.171	0
+old	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	3	1.70	1.123	2.010	189	0.480	0.189	1.047	0
+new	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	3	1.70	1.357	2.246	189	0.502	0.183	1.281	0
+old	gencode.v50.transcripts.dat	control:filter	0	3	1.65	1.170	2.070	189	0.475	0.009	1.092	0
+new	gencode.v50.transcripts.dat	control:filter	0	3	1.65	1.452	2.367	189	0.475	0.009	1.377	0
+old	gencode.v50.transcripts.dat	control:filter	1	3	1.65	1.228	2.168	189	0.500	0.005	1.152	0
+new	gencode.v50.transcripts.dat	control:filter	1	3	1.65	1.516	2.434	190	0.501	0.005	1.441	0
+old	gencode.v50.transcripts.dat	control:filter -l 1000	0	3	1.67	1.147	2.075	189	0.489	0.013	1.072	0
+new	gencode.v50.transcripts.dat	control:filter -l 1000	0	3	1.67	1.405	2.318	188	0.494	0.013	1.332	0
+old	gencode.v50.transcripts.dat	control:filter -l 1000	1	3	1.67	1.151	2.025	188	0.497	0.007	1.077	0
+new	gencode.v50.transcripts.dat	control:filter -l 1000	1	3	1.78	1.400	2.300	188	0.490	0.007	1.327	0
+new	gencode.v50.transcripts.dat	stat	0	4	1.78	0.759	1.587	158	0.537	0.011	0.656	0
+old	gencode.v50.transcripts.dat	stat	0	4	1.78	0.766	1.613	158	0.536	0.013	0.663	0
+new	gencode.v50.transcripts.dat	stat	1	4	1.78	0.808	1.669	158	0.578	0.007	0.707	0
+old	gencode.v50.transcripts.dat	stat	1	4	1.72	0.761	1.586	158	0.546	0.006	0.665	0
+new	gencode.v50.transcripts.dat	stat -g	0	4	1.72	0.723	1.554	148	0.533	0.012	0.654	0
+old	gencode.v50.transcripts.dat	stat -g	0	4	1.72	0.718	1.550	148	0.527	0.012	0.648	0
+new	gencode.v50.transcripts.dat	stat -g	1	4	1.72	0.741	1.585	148	0.558	0.006	0.679	0
+old	gencode.v50.transcripts.dat	stat -g	1	4	1.72	0.730	1.572	148	0.543	0.006	0.663	0
+new	gencode.v50.transcripts.dat	cstat -p	0	4	1.72	0.752	2.165	142	0.510	0.094	0.689	0
+old	gencode.v50.transcripts.dat	cstat -p	0	4	2.06	0.789	2.264	142	0.538	0.100	0.727	0
+new	gencode.v50.transcripts.dat	cstat -p	1	4	2.06	0.821	1.679	141	0.494	0.188	0.760	0
+old	gencode.v50.transcripts.dat	cstat -p	1	4	2.06	0.819	1.671	142	0.492	0.184	0.756	0
+new	gencode.v50.transcripts.dat	cstat -s	0	4	2.06	0.799	2.196	153	0.518	0.097	0.700	0
+old	gencode.v50.transcripts.dat	cstat -s	0	4	2.06	0.814	2.229	153	0.525	0.099	0.714	0
+new	gencode.v50.transcripts.dat	cstat -s	1	4	2.14	0.871	1.717	153	0.503	0.186	0.774	0
+old	gencode.v50.transcripts.dat	cstat -s	1	4	2.14	0.855	1.707	153	0.485	0.186	0.754	0
+new	gencode.v50.transcripts.dat	cstat -C	0	4	2.14	0.792	2.191	153	0.515	0.096	0.694	0
+old	gencode.v50.transcripts.dat	cstat -C	0	4	2.14	0.778	2.184	153	0.503	0.096	0.681	0
+new	gencode.v50.transcripts.dat	cstat -C	1	4	2.14	0.895	1.743	153	0.520	0.184	0.793	0
+old	gencode.v50.transcripts.dat	cstat -C	1	4	2.13	0.851	1.702	153	0.491	0.182	0.757	0
+new	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	4	2.13	1.284	2.796	189	0.521	0.093	1.208	0
+old	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	4	2.13	1.019	2.532	189	0.475	0.096	0.971	0
+new	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	4	2.13	1.309	2.184	188	0.498	0.181	1.237	0
+old	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	4	2.52	1.161	2.018	189	0.489	0.182	1.088	0
+new	gencode.v50.transcripts.dat	control:filter	0	4	2.52	1.532	2.432	190	0.507	0.010	1.457	0
+old	gencode.v50.transcripts.dat	control:filter	0	4	2.52	1.176	2.099	189	0.475	0.009	1.104	0
+new	gencode.v50.transcripts.dat	control:filter	1	4	2.52	1.466	2.364	190	0.485	0.005	1.386	0
+old	gencode.v50.transcripts.dat	control:filter	1	4	2.56	1.146	2.067	189	0.461	0.005	1.069	0
+new	gencode.v50.transcripts.dat	control:filter -l 1000	0	4	2.56	1.400	2.298	189	0.489	0.012	1.322	0
+old	gencode.v50.transcripts.dat	control:filter -l 1000	0	4	2.56	1.100	2.016	189	0.469	0.013	1.025	0
+new	gencode.v50.transcripts.dat	control:filter -l 1000	1	4	2.59	1.406	2.291	189	0.504	0.007	1.332	0
+old	gencode.v50.transcripts.dat	control:filter -l 1000	1	4	2.59	1.158	2.071	189	0.496	0.007	1.078	0
+old	gencode.v50.transcripts.dat	stat	0	5	2.59	0.765	1.605	158	0.534	0.012	0.659	0
+new	gencode.v50.transcripts.dat	stat	0	5	2.59	0.761	1.590	159	0.533	0.012	0.659	0
+old	gencode.v50.transcripts.dat	stat	1	5	2.54	0.748	1.587	158	0.529	0.006	0.647	0
+new	gencode.v50.transcripts.dat	stat	1	5	2.54	0.788	1.629	157	0.563	0.006	0.685	0
+old	gencode.v50.transcripts.dat	stat -g	0	5	2.54	0.722	1.559	148	0.531	0.013	0.655	0
+new	gencode.v50.transcripts.dat	stat -g	0	5	2.54	0.717	1.554	148	0.526	0.012	0.652	0
+old	gencode.v50.transcripts.dat	stat -g	1	5	2.54	0.727	1.556	148	0.539	0.006	0.656	0
+new	gencode.v50.transcripts.dat	stat -g	1	5	2.54	0.721	1.547	148	0.538	0.006	0.650	0
+old	gencode.v50.transcripts.dat	cstat -p	0	5	2.50	0.759	2.173	142	0.520	0.094	0.696	0
+new	gencode.v50.transcripts.dat	cstat -p	0	5	2.50	0.763	2.179	142	0.515	0.100	0.702	0
+old	gencode.v50.transcripts.dat	cstat -p	1	5	2.50	0.858	1.714	142	0.519	0.188	0.798	0
+new	gencode.v50.transcripts.dat	cstat -p	1	5	2.50	0.856	1.713	142	0.521	0.183	0.796	0
+old	gencode.v50.transcripts.dat	cstat -s	0	5	2.50	0.788	2.188	153	0.509	0.098	0.690	0
+new	gencode.v50.transcripts.dat	cstat -s	0	5	2.38	0.825	2.239	153	0.535	0.098	0.725	0
+old	gencode.v50.transcripts.dat	cstat -s	1	5	2.38	0.857	1.717	153	0.487	0.187	0.760	0
+new	gencode.v50.transcripts.dat	cstat -s	1	5	2.38	0.859	1.698	153	0.496	0.181	0.762	0
+old	gencode.v50.transcripts.dat	cstat -C	0	5	2.38	0.793	2.214	153	0.511	0.098	0.694	0
+new	gencode.v50.transcripts.dat	cstat -C	0	5	2.38	0.805	2.216	153	0.524	0.096	0.705	0
+old	gencode.v50.transcripts.dat	cstat -C	1	5	2.43	0.867	1.737	153	0.495	0.185	0.767	0
+new	gencode.v50.transcripts.dat	cstat -C	1	5	2.43	0.851	1.698	153	0.491	0.185	0.753	0
+old	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	5	2.43	1.047	2.567	189	0.478	0.093	0.968	0
+new	gencode.v50.transcripts.dat	filter -c GC_>_.45	0	5	2.43	1.273	2.762	189	0.510	0.096	1.197	0
+old	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	5	2.31	1.115	2.001	189	0.463	0.192	1.037	0
+new	gencode.v50.transcripts.dat	filter -c GC_>_.45	1	5	2.31	1.303	2.188	188	0.495	0.183	1.230	0
+old	gencode.v50.transcripts.dat	control:filter	0	5	2.31	1.179	2.107	189	0.476	0.009	1.099	0
+new	gencode.v50.transcripts.dat	control:filter	0	5	2.31	1.516	2.418	190	0.517	0.009	1.437	0
+old	gencode.v50.transcripts.dat	control:filter	1	5	2.37	1.163	2.060	189	0.476	0.005	1.092	0
+new	gencode.v50.transcripts.dat	control:filter	1	5	2.37	1.476	2.382	189	0.492	0.005	1.408	0
+old	gencode.v50.transcripts.dat	control:filter -l 1000	0	5	2.37	1.093	2.008	189	0.468	0.013	1.022	0
+new	gencode.v50.transcripts.dat	control:filter -l 1000	0	5	2.34	1.390	2.298	189	0.485	0.015	1.315	0
+old	gencode.v50.transcripts.dat	control:filter -l 1000	1	5	2.34	1.092	1.995	188	0.469	0.007	1.024	0
+new	gencode.v50.transcripts.dat	control:filter -l 1000	1	5	2.34	1.362	2.255	189	0.480	0.007	1.286	0
