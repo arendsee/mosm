@@ -15,7 +15,6 @@
 #include <type_traits>
 #include <utility>
 #include <vector>
-#include "mlc/types/_local/lib/stat.hpp"
 
 #if defined(__unix__) || defined(__APPLE__)
 #include <unistd.h>
@@ -47,7 +46,7 @@
 // The sourced batch summarizer, compBatchPar, is in stat_par.hpp.
 // -----------------------------------------------------------------------------
 
-using mlc::types::_local::lib::stat::CompBatch;
+using mlc::types::arendsee::mosm::CompBatch;
 
 namespace mosm_stat {
 
